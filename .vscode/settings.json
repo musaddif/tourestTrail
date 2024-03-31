@@ -1,0 +1,5 @@
+{
+    "terminal.explorerKind": "integrated",
+    "terminal.integrated.allowChords": false,
+    "terminal.integrated.cursorStyleInactive": "outline"
+}
