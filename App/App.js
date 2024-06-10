@@ -1,12 +1,12 @@
-import {NavigationContainer} from '@react-navigation/native';
 import React from 'react';
-import {Text, View, Image} from 'react-native';
-import AuthNavigator from './Navigators/AuthNavigator';
+import 'react-native-gesture-handler';import AuthNavigator from './Navigators/AuthNavigator';
+import {NavigationContainer} from '@react-navigation/native';
+import AppNavigator from './Navigators/AppNavigator';
 
 export default function App() {
   return (
     <NavigationContainer>
-      <AuthNavigator />
+      <AppNavigator />
     </NavigationContainer>
   );
 }

@@ -1,0 +1,50 @@
+// SplashScreen.js
+
+import React, {useEffect} from 'react';
+import {View, Text, Image, StyleSheet} from 'react-native';
+import Color from '../../Theme/Color';
+
+const SplashScreen = ({navigation}) => {
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      navigation.replace('Auth');
+    }, 2000); // 2000 milliseconds (2 seconds)
+
+    return () => clearTimeout(timer); // Clear the timer on component unmount
+  }, [navigation]);
+
+  return (
+    <View style={styles.container}>
+      <Image
+        source={require('../../Assest/Images/okz6.jpg')} // Replace with the path to your image
+        style={styles.logo}
+        resizeMode="contain" // Adjust the resizeMode as needed
+      />
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    alignItems: 'center',
+    backgroundColor: '#fff', // Set your desired background color
+  },
+  logo: {
+    width: '100%', // Adjust the width and height according to your design
+    height: 1130,
+    borderBottomLeftRadius: 30,
+    borderBottomRightRadius: 30,
+    borderBottomEndRadius: 50,
+    marginBottom: 20,
+    opacity: 0.5,
+  },
+  text: {
+    fontSize: 30,
+    fontWeight: 'bold',
+    fontFamily: 'Raleway-SemiBoldItalic',
+    color: Color.back, // Set your desired text color
+  },
+});
+
+export default SplashScreen;

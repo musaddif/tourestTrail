@@ -4,6 +4,7 @@ export default {
   primary2: '#0F2582',
   light: '#F1FAF9',
   offlight: '#F8F8F8',
+  Green: '#0AB60A',
   button: '#01B2B2',
   primary: '#013A4D',
   teal: '#008080',
@@ -21,6 +22,7 @@ export default {
   text: '#232323',
   success: '#28a745',
   error: '#dc3545',
+  red: '#FF0000',
   warning: '#ff9966', // FFCC00, FF8000
   white: '#fff',
   black: '#000',

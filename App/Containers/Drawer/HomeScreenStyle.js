@@ -17,6 +17,8 @@ export default StyleSheet.create({
     flexDirection: 'row',
     marginLeft: '4%',
     width: '96%',
+
+    height: 70,
   },
   imageView: {width: '15%', marginTop: 24},
   textView1: {
@@ -33,7 +35,7 @@ export default StyleSheet.create({
     borderBottomLeftRadius: 60,
     // borderTopLeftRadius: 50,
   },
-  mainview: {marginTop: 24, flexDirection: 'row'},
+
   view3: {
     width: 20,
     marginTop: 10,
@@ -44,19 +46,25 @@ export default StyleSheet.create({
     opacity: 0.5,
   },
   view4: {
-    width: '60%',
-    marginLeft: 10,
+    width: '90%',
+    marginLeft: '5%',
+    marginRight: '5%',
+    //height: '12%',
+    height: 100,
+
+    paddingRight: 120,
+
+    justifyContent: 'center',
   },
   text2: {fontSize: 24, color: Colors.black, fontWeight: '500'},
   view5: {
     backgroundColor: 'white',
     borderRadius: 24,
-    elevation: 1,
+    elevation: 2,
     flexDirection: 'row',
     height: 48,
-    marginLeft: 24,
-    marginRight: 24,
-    marginTop: 24,
+    marginLeft: 8,
+    marginRight: 8,
   },
   touch2: {
     alignItems: 'center',
@@ -66,9 +74,18 @@ export default StyleSheet.create({
   },
   text5: {
     fontSize: 16,
-
     paddingLeft: 2,
-    width: '75%',
+    width: '73%',
+    paddingRight: 10,
+  },
+  touch22: {
+    backgroundColor: 'white',
+    borderWidth: 1.5,
+    borderColor: '#F1F1F1',
+    height: 32,
+    width: 32,
+    borderRadius: 50,
+    marginTop: 8,
   },
   touch3: {
     alignItems: 'center',
@@ -83,29 +100,38 @@ export default StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  mv: {flexDirection: 'column', borderRadius: 50},
+  mv: {flexDirection: 'column', borderRadius: 5, marginLeft: 16},
   v2: {width: 24, height: 24},
   v3: {width: 60, height: 40},
   v4: {fontSize: 16, fontWeight: '400', color: Colors.black, marginLeft: '5%'},
   mvm: {
     flexDirection: 'column',
-    marginLeft: 40,
+    marginLeft: 30,
     borderRadius: 20,
   },
+  v101: {height: 310, marginRight: 16},
+  view42: {height: 90, justifyContent: 'center'},
+  lastview: {
+    height: 140,
 
+    alignItems: 'flex-end',
+    justifyContent: 'flex-end',
+  },
   mview: {
     flexDirection: 'row',
-    marginLeft: 48,
-    marginTop: 24,
-    marginRight: 48,
-    alignItems: 'center',
+
+    height: 90,
+    alignItems: 'flex-end',
+
     justifyContent: 'center',
+    width: '100%',
   },
   v6: {
     flexDirection: 'row',
-    marginTop: 10,
+
     marginLeft: 24,
     marginRight: 24,
+    height: 30,
   },
   v7: {width: '50%'},
   v8: {fontSize: 16, fontWeight: '600', color: Colors.black},
@@ -114,20 +140,22 @@ export default StyleSheet.create({
 
     alignItems: 'flex-end',
   },
-  v10: {fontSize: 16, fontWeight: '600', color: Colors.secondary},
+  v10: {fontSize: 12, fontWeight: '600', color: Colors.secondary},
   v111: {
     marginLeft: 16,
     marginTop: 16,
-    backgroundColor: '#FFFFFF',
+
+    backgroundColor: Colors.white,
     height: 276,
     width: 205,
     //width: 205,
     borderRadius: 12,
-    elevation: 2,
+    elevation: 4,
   },
   v11: {
     marginLeft: 8,
     marginTop: 16,
+
     backgroundColor: '#FFFFFF',
     height: 276,
     width: 205,
@@ -159,14 +187,14 @@ export default StyleSheet.create({
   v19: {marginLeft: 8, flexDirection: 'row'},
   v20: {fontSize: 14, fontWeight: '400', color: Colors.black},
   v21: {
-    height: 58,
-
     backgroundColor: Colors.lavender,
     marginBottom: 15,
     marginLeft: '5%',
     marginRight: '5%',
     borderRadius: 10,
     alignItems: 'center',
+    height: 50,
+
     justifyContent: 'center',
     flexDirection: 'row',
     width: '90%',

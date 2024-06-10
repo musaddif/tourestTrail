@@ -1,0 +1,65 @@
+// UserCard.js
+
+import React from 'react';
+import {View, Text, TouchableOpacity, Image} from 'react-native';
+import style from '../../Containers/Drawer/CarScreenStyle';
+import TextTicker from 'react-native-text-ticker';
+
+const HotelCard = ({onPress, user}) => {
+  const image = user.imageURLs && user.imageURLs[0];
+
+  return (
+    <View style={style.s1}>
+      <View style={style.s2}>
+        <View style={style.s3}>
+          <Image source={{uri: image}} style={style.s4} />
+        </View>
+        <View style={style.s5}>
+          <Text style={style.s6}>{user.Hotelname}</Text>
+          <View style={style.s7}>
+            <View style={style.s8}>
+              <Image source={require('../../Assest/Images/location.png')} />
+            </View>
+            <View style={style.s9}>
+              <TextTicker
+                style={style.s10}
+                duration={3000}
+                loop
+                bounce
+                repeatSpacer={50}
+                marqueeDelay={1000}>
+                {user.location}
+              </TextTicker>
+            </View>
+          </View>
+          <View style={style.s11}>
+            <View style={style.s12}>
+              <View style={style.s13}>
+                <Image source={require('../../Assest/Images/star.png')} />
+              </View>
+              <View style={style.s14}>
+                <Text style={style.s15}>{user.rating}</Text>
+              </View>
+            </View>
+            <TouchableOpacity
+              onPress={onPress}
+              activeOpacity={0.7}
+              style={style.s16}>
+              <Text style={style.s17}>Book Now</Text>
+            </TouchableOpacity>
+          </View>
+          <View style={style.s18}>
+            <View style={style.s19}>
+              <Text style={style.s20}>{user.price}</Text>
+            </View>
+            <View style={style.s21}>
+              <Text style={style.s22}>/ Day</Text>
+            </View>
+          </View>
+        </View>
+      </View>
+    </View>
+  );
+};
+
+export default HotelCard;
