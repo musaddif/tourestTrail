@@ -1,0 +1,44 @@
+[
+  {
+    "Hotelname": "The Fresh Lane",
+
+    "location": "Feroz khel Header Quater Orakzai",
+    "rating": 4.5,
+    "time": 30,
+    "price": "10$",
+    "description": "With fresh recipes, cooking tips, DIY inspiration and more, our blog showcases our best ideas for menu planning, meal prepping, and enjoying good food.",
+    "Cell": "0328 5038510",
+    "Cell2": "0336 4117704",
+    "Tel": "0925 650011",
+    "contory": "Pakistan",
+    "title": " ",
+    "city": "Orakzai",
+    "District": "Orakzai",
+    "imageURLs": [
+"https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+"https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+"https://images.pexels.com/photos/70497/pexels-photo-70497.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"    ]
+  }
+],
+[
+  {
+    "Hotelname": "The Fresh Lane",
+
+    "location": "Feroz khel Header Quater Orakzai",
+    "rating": 4.5,
+    "price": "10$",
+    "description": "With fresh recipes, cooking tips, DIY inspiration and more, our blog showcases our best ideas for menu planning, meal prepping, and enjoying good food.",
+    "Cell": "0328 5038510",
+    "Cell2": "0336 4117704",
+    "Tel": "0925 650011",
+    "contory": "Pakistan",
+    "title": " ",
+    "city": "Orakzai",
+    "District": "Orakzai",
+    "imageURLs": [
+      "https://images.pexels.com/photos/1099680/pexels-photo-1099680.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      "https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      "https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+  ]
+  }
+]

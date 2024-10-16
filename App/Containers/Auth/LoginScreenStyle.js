@@ -2,7 +2,7 @@ import {StyleSheet, Dimensions, Platform} from 'react-native';
 import {Metrics, Fonts, Colors} from 'App/Theme';
 import Color from '../../Theme/Color';
 export default StyleSheet.create({
-  Contanir: {flex: 1, backgroundColor: 'white'},
+  Contanir: {flex: 1, backgroundColor: 'white', height: '100%'},
   ImageView: {
     height: 150,
     justifyContent: 'center',
@@ -15,24 +15,42 @@ export default StyleSheet.create({
     fontWeight: '700',
     fontFamily: 'Poppins-ExtraLight',
   },
-  loginView: {marginTop: '8%'},
-  mainView: {marginLeft: '5%', marginRight: '4%', width: '91%', marginTop: 20},
+  s12: {height: 24, width: 24},
+  loginView: {marginTop: 42},
+  mainView: {marginLeft: '4%', marginRight: '4%', width: '91%', marginTop: 20},
   inputStyle: {
     //fontFamily: 'Radley-Regular',
+
     fontSize: 16,
     paddingLeft: 2,
     width: '75%',
     paddingRight: 20,
   },
+  c1: {
+    height: 160,
+    backgroundColor: '#53A9DA',
+    width: '50%',
+    left: '50%',
+    borderBottomLeftRadius: 500,
+  },
+  c2: {
+    height: 150,
+    backgroundColor: '#5399DA',
+    width: '40%',
+    left: '60%',
+    borderBottomLeftRadius: 100,
+    borderTopLeftRadius: 100,
+    marginTop: 70,
+  },
   inputContainer: {
     backgroundColor: Color.white,
-    borderRadius: 8,
-    elevation: 4,
+
+    borderRadius: 12,
+    elevation: 6,
     flexDirection: 'row',
     height: 48,
-
-    marginBottom: 10,
-    marginTop: 10,
+    marginBottom: 6,
+    marginTop: 5,
     width: '100%',
   },
   iconStyle: {
@@ -48,15 +66,36 @@ export default StyleSheet.create({
     width: '100%',
     height: '100%',
   },
-  view2: {
+  linearGradient: {
     backgroundColor: Color.button,
-    height: 40,
+    height: 48,
     width: '100%',
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 16,
-    marginTop: 20,
+    borderRadius: 52,
+    marginTop: 32,
   },
+  linearGradient123: {
+    backgroundColor: Color.button,
+    height: 48,
+    width: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 52,
+    marginTop: 24,
+  },
+  linearGradient1234: {
+    backgroundColor: Color.button,
+    height: 48,
+    width: '92%',
+    marginLeft: '4%',
+    marginRight: '4%',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 52,
+    marginTop: 24,
+  },
+  view2: {},
   w1: {
     height: 90,
     width: '20%',
@@ -65,10 +104,17 @@ export default StyleSheet.create({
   },
   w2: {alignItems: 'center', marginTop: 30},
   w3: {fontSize: 16, color: 'white', fontWeight: '500'},
+  w33: {alignItems: 'center', marginTop: 24},
+  w22: {
+    fontFamily: 'Poppins',
+    fontSize: 14,
+    fontWeight: '400',
+    color: Color.black,
+  },
   w4: {
     height: 50,
 
-    marginTop: 32,
+    marginTop: 16,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',

@@ -3,7 +3,7 @@ import {Metrics, Fonts, Colors} from 'App/Theme';
 import Color from '../../Theme/Color';
 const {width, height} = Dimensions.get('window');
 export default StyleSheet.create({
-  v1: {margin: 16},
+  v1: {marginLeft:24,marginTop:16},
   v2: {
     fontFamily: 'Poppins',
     fontSize: 14,

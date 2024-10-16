@@ -1,18 +1,21 @@
 import React from 'react';
-import {View, Text} from 'react-native';
-import MapView from 'react-native-maps'; // Import MapView directly
+import {View, Dimensions} from 'react-native';
+import ImageViewer from 'react-native-image-zoom-viewer';
 
 const Map = () => {
+  const images = [
+    {
+      props: {
+        source: require('../../Assest/Images/okzmap.png'),
+      },
+    },
+  ];
+
   return (
     <View style={{flex: 1}}>
-      <MapView
-        style={{width: '100%', height: '100%'}}
-        initialRegion={{
-          latitude: 33.711901694760215,
-          longitude: 70.85058341967952,
-          latitudeDelta: 0.0922,
-          longitudeDelta: 0.0421,
-        }}
+      <ImageViewer
+        imageUrls={images}
+        style={{height: Dimensions.get('window').height, width: '100%'}}
       />
     </View>
   );

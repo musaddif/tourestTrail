@@ -13,6 +13,7 @@ import Color from '../../Theme/Color';
 import GoBackComponent from '../../Components/Cells/GoBackComponent';
 import FavouriteTag from '../../Components/Cells/FavouriteTag';
 import styles from './CarDetailScreenStyle';
+import icons from '../../Assest/icons';
 
 const {width, height} = Dimensions.get('window');
 
@@ -32,6 +33,7 @@ const CarDetailScreen = ({navigation, route}) => {
   const [Model, setModel] = useState('');
   const [Doors, setDoors] = useState('');
   const [Speed, setSpeed] = useState('');
+
   useEffect(() => {
     const {item} = route.params;
     if (item) {
@@ -80,6 +82,20 @@ const CarDetailScreen = ({navigation, route}) => {
     const scrollPosition = event.nativeEvent.contentOffset.x;
     const currentIndex = Math.round(scrollPosition / width);
     setCurrentIndex(currentIndex);
+  };
+
+  const openWhatsApp = (phoneNumber, message) => {
+    const url = `whatsapp://send?phone=${phoneNumber}&text=${encodeURIComponent(
+      message,
+    )}`;
+    Linking.openURL(url).catch(err => console.error("Couldn't load page", err));
+  };
+
+  const openPhone = phoneNumber => {
+    const url = `tel:${phoneNumber}`;
+    Linking.openURL(url).catch(err =>
+      console.error("Couldn't open phone dialer", err),
+    );
   };
 
   return (
@@ -131,7 +147,7 @@ const CarDetailScreen = ({navigation, route}) => {
           </View>
 
           <View style={styles.v6}>
-            <Image source={require('../../Assest/Images/yellowstar.png')} />
+            <Image source={icons.star} style={{height: 24, width: 24}} />
           </View>
           <View style={styles.v7}>
             <Text style={styles.v8}>{rating}</Text>
@@ -155,15 +171,19 @@ const CarDetailScreen = ({navigation, route}) => {
             </View>
           </View>
           <View style={styles.v16}>
-            <TouchableOpacity>
-              <Image
-                source={require('../../Assest/Images/logos_whatsapp-icon.png')}
-              />
+            <TouchableOpacity
+              onPress={() =>
+                openWhatsApp(
+                  data.phoneNumber,
+                  ' Hi *---From Tourists Trail----*  I need a rid ',
+                )
+              }>
+              <Image source={icons.whatsapp} style={{height: 24, width: 24}} />
             </TouchableOpacity>
           </View>
           <View style={styles.v17}>
-            <TouchableOpacity>
-              <Image source={require('../../Assest/Images/phone_logo.png')} />
+            <TouchableOpacity onPress={() => openPhone(data.phoneNumber)}>
+              <Image source={icons.phone} style={{height: 28, width: 28}} />
             </TouchableOpacity>
           </View>
         </View>
@@ -187,56 +207,45 @@ const CarDetailScreen = ({navigation, route}) => {
         <View style={styles.v27}>
           <View style={styles.v28}>
             <View style={styles.v29}>
-              <Image
-                source={require('../../Assest/Images/CarImage/engine.png')}
-              />
+              <Image source={require('../../Assest/Images/engine.png')} />
               <Text style={styles.v30}>{Engin}</Text>
             </View>
             <View style={styles.v31}>
-              <Image
-                source={require('../../Assest/Images/CarImage/seat.png')}
-              />
+              <Image source={require('../../Assest/Images/seat.png')} />
               <Text style={styles.v30}>{Sets} seats</Text>
             </View>
             <View style={styles.v32}>
-              <Image
-                source={require('../../Assest/Images/CarImage/ghar.png')}
-              />
+              <Image source={require('../../Assest/Images/ghar.png')} />
               <Text style={styles.v30}>{AorM}</Text>
             </View>
           </View>
           <View style={styles.v28}>
             <View style={styles.v29}>
-              <Image
-                source={require('../../Assest/Images/CarImage/model.png')}
-              />
+              <Image source={require('../../Assest/Images/model.png')} />
               <Text style={styles.v30}>{Model}</Text>
             </View>
             <View style={styles.v31}>
-              <Image
-                source={require('../../Assest/Images/CarImage/Doors.png')}
-              />
+              <Image source={require('../../Assest/Images/Doors.png')} />
               <Text style={styles.v30}>{Doors}xDoor</Text>
             </View>
             <View style={styles.v32}>
-              <Image
-                source={require('../../Assest/Images/CarImage/speed.png')}
-              />
+              <Image source={require('../../Assest/Images/speed.png')} />
               <Text style={styles.v30}>{Speed} Km/h</Text>
             </View>
           </View>
         </View>
         <View style={styles.v33}>
-          <Image
-            source={require('../../Assest/Images/CarImage/location.png')}
-          />
+          <Image source={require('../../Assest/Images/locationMap.png')} />
         </View>
         <View style={styles.v34}>
           <View style={styles.v35}>
             <Text style={styles.v36}>{price}/Day</Text>
           </View>
 
-          <TouchableOpacity activeOpacity={0.7} style={styles.v37}>
+          <TouchableOpacity
+            onPress={() => openPhone(data.phoneNumber)}
+            activeOpacity={0.7}
+            style={styles.v37}>
             <Text style={styles.v38}>Book Now</Text>
           </TouchableOpacity>
         </View>

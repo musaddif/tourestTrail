@@ -4,6 +4,8 @@ import React from 'react';
 import {View, Text, TouchableOpacity, Image} from 'react-native';
 import style from '../../Containers/Drawer/CarScreenStyle';
 import TextTicker from 'react-native-text-ticker';
+import icons from '../../Assest/icons';
+import Color from '../../Theme/Color';
 
 const HotelCard = ({onPress, user}) => {
   const image = user.imageURLs && user.imageURLs[0];
@@ -15,10 +17,10 @@ const HotelCard = ({onPress, user}) => {
           <Image source={{uri: image}} style={style.s4} />
         </View>
         <View style={style.s5}>
-          <Text style={style.s6}>{user.Hotelname}</Text>
+          <Text style={style.s6}>{user.hotelname}</Text>
           <View style={style.s7}>
             <View style={style.s8}>
-              <Image source={require('../../Assest/Images/location.png')} />
+              <Image source={icons.location} style={style.loc12} />
             </View>
             <View style={style.s9}>
               <TextTicker
@@ -35,7 +37,7 @@ const HotelCard = ({onPress, user}) => {
           <View style={style.s11}>
             <View style={style.s12}>
               <View style={style.s13}>
-                <Image source={require('../../Assest/Images/star.png')} />
+                <Image source={icons.star} style={style.star222} />
               </View>
               <View style={style.s14}>
                 <Text style={style.s15}>{user.rating}</Text>
@@ -53,7 +55,7 @@ const HotelCard = ({onPress, user}) => {
               <Text style={style.s20}>{user.price}</Text>
             </View>
             <View style={style.s21}>
-              <Text style={style.s22}>/ Day</Text>
+              <Text style={style.s22}>Per Night</Text>
             </View>
           </View>
         </View>

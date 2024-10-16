@@ -16,6 +16,13 @@ import CarScreen from '../Containers/Drawer/CarScreen';
 import CarDetailScreen from '../Containers/Drawer/CarDetailScreen';
 import HotelScreen from '../Containers/Drawer/HotelScreen';
 import HotelDetailScreen from '../Containers/Drawer/HotelDetailScreen';
+import FoodScreen from '../Containers/Drawer/FoodScreen';
+import FoodDetailScreen from '../Containers/Drawer/FoodDetailScreen';
+import SeeMoreScreen from '../Containers/Drawer/SeeMoreScreen';
+import BioScreen from '../Containers/Drawer/About_Us';
+import More from '../Containers/Drawer/More';
+import SaveScreen from '../Containers/Drawer/SaveScreen';
+
 function HomeStack() {
   return (
     <Stack.Navigator initialRouteName="HomeScreen">
@@ -43,6 +50,32 @@ function HomeStack() {
         name="HotelDetail"
         component={HotelDetailScreen}
         options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name="Food"
+        component={FoodScreen}
+        options={{title: 'Restaurants'}}
+      />
+      <Stack.Screen
+        name="FoodDetail"
+        component={FoodDetailScreen}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name="MoreScreen"
+        component={More}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen name="SaveScreen" component={SaveScreen} />
+      <Stack.Screen
+        name="SeeMore"
+        component={SeeMoreScreen}
+        options={{title: 'Popular Places'}}
+      />
+      <Stack.Screen
+        name="BioScreen"
+        component={BioScreen}
+        options={{title: 'About Us'}}
       />
     </Stack.Navigator>
   );

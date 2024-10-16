@@ -3,6 +3,8 @@
 import React from 'react';
 import {View, Text, StyleSheet, TouchableOpacity, Image} from 'react-native';
 import styles from '../../Containers/Drawer/HomeScreenStyle';
+import icons from '../../Assest/icons';
+import Color from '../../Theme/Color';
 const PlaceCard = ({onPress, user}) => {
   const image = user.imageURLs && user.imageURLs[0];
   //console.log('user: ', image);
@@ -16,14 +18,25 @@ const PlaceCard = ({onPress, user}) => {
         </View>
         <View style={styles.v16}>
           <Image
-            source={require('../../Assest/Images/material-symbols_bookmark.jpg')}
-            style={styles.v18}
+            source={icons.save}
+            style={{
+              height: 24,
+              width: 24,
+              tintColor: Color.secondary,
+            }}
           />
         </View>
       </View>
       <View style={styles.v19}>
         <View>
-          <Image source={require('../../Assest/Images/location.png')} />
+          <Image
+            source={icons.location}
+            style={{
+              height: 24,
+              width: 24,
+              tintColor: Color.secondary,
+            }}
+          />
         </View>
         <View>
           <Text style={styles.v20}>{user.city}</Text>

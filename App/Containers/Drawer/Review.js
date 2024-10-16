@@ -9,6 +9,8 @@ import {
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/FontAwesome';
 import {styles} from './ReviewStyle';
+import LinearGradient from 'react-native-linear-gradient';
+import style from '../Auth/LoginScreenStyle';
 
 const ReviewScreen = () => {
   const [reviewText, setReviewText] = useState('');
@@ -22,7 +24,7 @@ const ReviewScreen = () => {
       rating,
       user: {
         username: 'Javed iqbal',
-        profilePic: require('../../Assest/Images/okz10.jpg'),
+        profilePic: require('../../Assest/Images/humanImage.png'),
       },
     };
     setReviews([...reviews, newReview]);
@@ -63,12 +65,15 @@ const ReviewScreen = () => {
         <View style={{flexDirection: 'row', alignItems: 'center'}}>
           {renderStarRating(rating)}
         </View>
-        <View style={{alignItems: 'center', marginTop: 20}}>
-          <TouchableOpacity
-            activeOpacity={0.7}
-            onPress={handleReviewSubmit}
-            style={styles.submitButton}>
-            <Text style={styles.submitButtonText}>SUBMIT REVIEW</Text>
+        <View style={{marginTop: 20}}>
+          <TouchableOpacity activeOpacity={0.8} onPress={handleReviewSubmit}>
+            <LinearGradient
+              start={{x: 0.4, y: 0.5}}
+              end={{x: 0.7, y: 0}}
+              colors={['#53A9DA', '#71C6D9']}
+              style={styles.submitButton}>
+              <Text style={style.w3}>SUBMIT REVIEW</Text>
+            </LinearGradient>
           </TouchableOpacity>
         </View>
       </View>

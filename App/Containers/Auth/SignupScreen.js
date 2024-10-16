@@ -3,143 +3,155 @@ import {
   View,
   Text,
   TextInput,
-  Button,
-  FlatList,
   TouchableOpacity,
-  Image, // Import Image component
+  StyleSheet,
+  Image,
+  ScrollView,
 } from 'react-native';
-import Ionicons from 'react-native-vector-icons/FontAwesome';
+import style from './LoginScreenStyle';
+import Feather from 'react-native-vector-icons/Feather';
+import LinearGradient from 'react-native-linear-gradient';
 import Color from '../../Theme/Color';
-import {color} from 'react-native-reanimated';
+import icons from '../../Assest/icons';
 
-const ReviewScreen = () => {
-  const [reviewText, setReviewText] = useState('');
-  const [rating, setRating] = useState(0);
-  const [reviews, setReviews] = useState([]);
+const SignUpScreen = () => {
+  const [name, setName] = useState('');
+  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [nameError, setNameError] = useState('');
+  const [passwordError, setPasswordError] = useState('');
+  const [phoneError, setPhoneError] = useState('');
+  const [emailError, setEmailError] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
 
-  const handleReviewSubmit = () => {
-    // Dummy implementation to add review to the list
-    const newReview = {
-      reviewText,
-      rating,
-      user: {
-        username: 'Javed iqbal',
-        profilePic: require('../../Assest/Images/okz10.jpg'),
-      },
-    };
-    setReviews([...reviews, newReview]);
+  const handleLogin = () => {
+    let valid = true;
 
-    // Reset review input fields after submission
-    setReviewText('');
-    setRating(0);
+    // Validate name
+    if (!name.trim()) {
+      setNameError('Name is required');
+      valid = false;
+    } else {
+      setNameError('');
+    }
+
+    // Validate password
+    if (!password.trim()) {
+      setPasswordError('Password is required');
+      valid = false;
+    } else {
+      setPasswordError('');
+    }
+
+    // Validate email
+    if (!email.trim()) {
+      setEmailError('Email is required');
+      valid = false;
+    } else {
+      setPasswordError('');
+    }
+    // Validate phone number
+    if (!phone.trim()) {
+      setPhoneError('Phone Number is required');
+      valid = false;
+    } else {
+      setPhoneError('');
+    }
+
+    if (valid) {
+      navigation.navigate('AppStack');
+    }
   };
 
-  const renderStarRating = value => {
-    const stars = [];
-    for (let i = 1; i <= 5; i++) {
-      stars.push(
-        <TouchableOpacity key={i} onPress={() => setRating(i)}>
-          <Ionicons
-            name={i <= value ? 'star' : 'star-o'}
-            size={24}
-            color={i <= value ? 'orange' : 'gray'}
-          />
-        </TouchableOpacity>,
-      );
-    }
-    return stars;
+  const toggleShowPassword = () => {
+    setShowPassword(!showPassword);
   };
 
   return (
-    <View style={{flex: 1, backgroundColor: Color.white}}>
-      <View style={{padding: 10}}>
-        <Text style={{color: Color.black}}>Write Your Review:</Text>
-        <TextInput
-          style={{
-            height: 100,
-            borderColor: 'gray',
-            borderWidth: 1,
-            marginVertical: 10,
-            paddingHorizontal: 10,
-            borderRadius: 5,
-            textAlignVertical: 'top',
-            color: Color.black,
-          }}
-          multiline
-          placeholder="Write your review here..."
-          value={reviewText}
-          onChangeText={text => setReviewText(text)}
-        />
-        <Text style={{color: Color.black}}>Rating:</Text>
-        <View style={{flexDirection: 'row', alignItems: 'center'}}>
-          {renderStarRating(rating)}
+    <View style={{flex: 1, backgroundColor: Color.white, width: '100%'}}>
+      <ScrollView>
+        <View style={style.c1}>
+          <View style={style.c2}></View>
         </View>
-        <View style={{alignItems: 'center', marginTop: 20}}>
-          <TouchableOpacity
-            onPress={handleReviewSubmit}
-            style={{
-              height: 40,
-              width: '90%',
-              backgroundColor: Color.button,
-              borderRadius: 16,
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}>
-            <Text style={{fontSize: 14, color: Color.white, fontWeight: '500'}}>
-              SUBMIT REVIEW
-            </Text>
+        <View style={{marginLeft: '4%', marginRight: '4%', marginTop: 42}}>
+          <View style={style.loginView}>
+            <Text style={style.loginStyle}>Sign Up</Text>
+          </View>
+          <View style={{marginTop: 24}}></View>
+          <View style={style.inputContainer}>
+            <View style={style.iconStyle}>
+              <Image source={icons.user} style={{height: 24, width: 24}} />
+            </View>
+            <TextInput
+              style={style.inputStyle}
+              placeholder="Username"
+              value={name}
+              onChangeText={text => setName(text)}
+            />
+          </View>
+          <Text style={[style.errorText, {color: 'red'}]}>{nameError}</Text>
+          <View style={style.inputContainer}>
+            <View style={style.iconStyle}>
+              <Image source={icons.lock} style={{height: 24, width: 24}} />
+            </View>
+
+            <TextInput
+              style={style.inputStyle}
+              placeholder="Password"
+              value={password}
+              secureTextEntry={!showPassword}
+              onChangeText={text => setPassword(text)}
+            />
+            <TouchableOpacity onPress={toggleShowPassword}>
+              <View style={style.iconStyle2}>
+                <Feather
+                  name={showPassword ? 'eye-off' : 'eye'}
+                  size={24}
+                  // color={showPassword ? Color.primary : Color.button}
+                />
+              </View>
+            </TouchableOpacity>
+          </View>
+          <Text style={[style.errorText, {color: 'red'}]}>{passwordError}</Text>
+          <View style={style.inputContainer}>
+            <View style={style.iconStyle}>
+              <Image source={icons.mailinbox} style={{height: 24, width: 24}} />
+            </View>
+            <TextInput
+              style={style.inputStyle}
+              placeholder="Email"
+              value={email}
+              onChangeText={text => setEmail(text)}
+            />
+          </View>
+          <Text style={[style.errorText, {color: 'red'}]}>{emailError}</Text>
+          <View style={style.inputContainer}>
+            <View style={style.iconStyle}>
+              <Image source={icons.telephone} style={{height: 24, width: 24}} />
+            </View>
+            <TextInput
+              style={style.inputStyle}
+              placeholder="Phone"
+              value={phone}
+              onChangeText={text => setPhone(text)}
+            />
+          </View>
+          <Text style={[style.errorText, {color: 'red'}]}>{phoneError}</Text>
+
+          <TouchableOpacity onPress={handleLogin} activeOpacity={0.8}>
+            <LinearGradient
+              start={{x: 0.4, y: 0.5}}
+              end={{x: 0.7, y: 0}}
+              colors={['#53A9DA', '#71C6D9']}
+              style={style.linearGradient}>
+              <Text style={style.w3}>Continue</Text>
+            </LinearGradient>
           </TouchableOpacity>
         </View>
-      </View>
-      <View style={{flex: 1}}>
-        <Text
-          style={{
-            fontSize: 20,
-
-            textAlign: 'center',
-            marginVertical: 10,
-            color: Color.black,
-          }}>
-          Ratings & Reviews
-        </Text>
-        <FlatList
-          data={reviews}
-          renderItem={({item}) => (
-            <View
-              style={{
-                padding: 10,
-                borderBottomWidth: 1,
-                borderBottomColor: '#ccc',
-                flexDirection: 'row',
-              }}>
-              <Image
-                source={item.user.profilePic}
-                style={{
-                  width: 40,
-                  height: 40,
-                  borderRadius: 20,
-                  marginRight: 10,
-                }}
-              />
-              <View style={{flex: 1}}>
-                <Text style={{fontWeight: 'bold'}}>{item.user.username}</Text>
-                <Text>{item.reviewText}</Text>
-                <View
-                  style={{
-                    flexDirection: 'row',
-                    alignItems: 'center',
-                    marginTop: 5,
-                  }}>
-                  {renderStarRating(item.rating)}
-                </View>
-              </View>
-            </View>
-          )}
-          keyExtractor={(item, index) => index.toString()}
-        />
-      </View>
+      </ScrollView>
     </View>
   );
 };
 
-export default ReviewScreen;
+export default SignUpScreen;

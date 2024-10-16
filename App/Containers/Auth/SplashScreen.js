@@ -7,7 +7,7 @@ import Color from '../../Theme/Color';
 const SplashScreen = ({navigation}) => {
   useEffect(() => {
     const timer = setTimeout(() => {
-      navigation.replace('Auth');
+      navigation.replace('AuthStack');
     }, 2000); // 2000 milliseconds (2 seconds)
 
     return () => clearTimeout(timer); // Clear the timer on component unmount
@@ -16,10 +16,13 @@ const SplashScreen = ({navigation}) => {
   return (
     <View style={styles.container}>
       <Image
-        source={require('../../Assest/Images/okz6.jpg')} // Replace with the path to your image
+        source={require('../../Assest/Images/SplashScreenImage.png')} // Replace with the path to your image
         style={styles.logo}
         resizeMode="contain" // Adjust the resizeMode as needed
       />
+      <View style={styles.tView}>
+        <Text style={styles.text1}>Enjoy The Trip With Good Moments</Text>
+      </View>
     </View>
   );
 };
@@ -30,20 +33,32 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#fff', // Set your desired background color
   },
+  tView: {
+    position: 'absolute',
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: '100%',
+  },
   logo: {
     width: '100%', // Adjust the width and height according to your design
-    height: 1130,
+    height: '100%',
     borderBottomLeftRadius: 30,
     borderBottomRightRadius: 30,
     borderBottomEndRadius: 50,
     marginBottom: 20,
     opacity: 0.5,
   },
+  text1: {
+    fontFamily: 'Pacifico',
+    fontSize: 28,
+    color: Color.white,
+    fontWeight: '400',
+  },
   text: {
     fontSize: 30,
     fontWeight: 'bold',
     fontFamily: 'Raleway-SemiBoldItalic',
-    color: Color.back, // Set your desired text color
+    color: Color.black, // Set your desired text color
   },
 });
 

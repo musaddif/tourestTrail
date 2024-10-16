@@ -6,10 +6,13 @@ import {
   TextInput,
   TouchableOpacity,
   Alert,
+  ScrollView,
 } from 'react-native';
 import style from './LoginScreenStyle';
 import Feather from 'react-native-vector-icons/Feather';
+import LinearGradient from 'react-native-linear-gradient';
 import Color from '../../Theme/Color';
+import icons from '../../Assest/icons';
 
 const LoginScreen = ({navigation}) => {
   const [name, setName] = useState('');
@@ -48,84 +51,107 @@ const LoginScreen = ({navigation}) => {
 
   return (
     <View style={style.Contanir}>
-      <View style={style.ImageView}>
-        <Image source={require('../../Assest/Images/login.jpg')} />
-      </View>
-      <View style={style.mainView}>
-        <View style={style.loginView}>
-          <Text style={style.loginStyle}>Log In</Text>
+      <ScrollView>
+        <View style={style.c1}>
+          <View style={style.c2}></View>
         </View>
-        <View style={style.inputContainer}>
-          <View style={style.iconStyle}>
-            <Feather name="user" size={24} />
+        <View style={style.mainView}>
+          <View style={style.loginView}>
+            <Text style={style.loginStyle}>Log In</Text>
           </View>
-          <TextInput
-            style={style.inputStyle}
-            placeholder="Username"
-            value={name}
-            onChangeText={text => setName(text)}
-          />
-        </View>
-        <Text style={[style.errorText, {color: 'red'}]}>{nameError}</Text>
-        <View style={style.inputContainer}>
-          <View style={style.iconStyle}>
-            <Feather name="lock" size={24} />
-          </View>
-          <TextInput
-            style={style.inputStyle}
-            placeholder="Password"
-            value={password}
-            secureTextEntry={!showPassword}
-            onChangeText={text => setPassword(text)}
-          />
-          <TouchableOpacity onPress={toggleShowPassword}>
-            <View style={style.iconStyle2}>
-              <Feather
-                name={showPassword ? 'eye-off' : 'eye'}
-                size={24}
-                // color={showPassword ? Color.primary : Color.button}
-              />
+          <View style={{marginTop: 24}}></View>
+          <View style={style.inputContainer}>
+            <View style={style.iconStyle}>
+              <Image source={icons.user} style={style.s12} />
             </View>
-          </TouchableOpacity>
-        </View>
-        <Text style={[style.errorText, {color: 'red'}]}>{passwordError}</Text>
-        <TouchableOpacity
-          activeOpacity={0.7}
-          style={style.view2}
-          onPress={handleLogin}>
-          <Text style={style.w3}>Log In</Text>
-        </TouchableOpacity>
-        <View style={style.w4}>
-          <TouchableOpacity>
-            <Image
-              source={require('../../Assest/Images/facebook.png')}
-              style={style.w5}
+            <TextInput
+              style={style.inputStyle}
+              placeholder="Username"
+              value={name}
+              onChangeText={text => setName(text)}
             />
-          </TouchableOpacity>
-          <TouchableOpacity style={style.w6}>
-            <Image
-              source={require('../../Assest/Images/twiter.png')}
-              style={style.w5}
-            />
-          </TouchableOpacity>
-          <TouchableOpacity style={style.w6}>
-            <Image
-              source={require('../../Assest/Images/Google.png')}
-              style={style.w5}
-            />
-          </TouchableOpacity>
-        </View>
-        <View style={style.w7}>
-          <View>
-            <Text style={style.w8}>Don’t Have An Account</Text>
           </View>
-          <TouchableOpacity
-            style={{marginLeft: 4}}
-            onPress={() => navigation.navigate('SignupScreen')}>
-            <Text style={style.w9}>Sign In</Text>
+          <Text style={[style.errorText, {color: 'red'}]}>{nameError}</Text>
+          <View style={style.inputContainer}>
+            <View style={style.iconStyle}>
+              <Image source={icons.lock} style={{height: 26, width: 26}} />
+            </View>
+            <TextInput
+              style={style.inputStyle}
+              placeholder="Password"
+              value={password}
+              secureTextEntry={!showPassword}
+              onChangeText={text => setPassword(text)}
+            />
+            <TouchableOpacity onPress={toggleShowPassword}>
+              <View style={style.iconStyle2}>
+                <Feather
+                  name={showPassword ? 'eye-off' : 'eye'}
+                  size={24}
+                  // color={showPassword ? Color.primary : Color.button}
+                />
+              </View>
+            </TouchableOpacity>
+          </View>
+          <Text style={[style.errorText, {color: 'red'}]}>{passwordError}</Text>
+          <View style={{width: '100%', flexDirection: 'row'}}>
+            <View style={{width: '50%'}}>{/* <Text>T&C</Text> */}</View>
+            <TouchableOpacity
+              style={{width: '50%', alignItems: 'flex-end'}}
+              onPress={() => navigation.navigate('ForgetPasswordfile')}>
+              <Text
+                style={{fontSize: 14, fontWeight: '400', color: Color.black}}>
+                Forget Password
+              </Text>
+            </TouchableOpacity>
+          </View>
+          <TouchableOpacity onPress={handleLogin} activeOpacity={0.8}>
+            <LinearGradient
+              start={{x: 0.4, y: 0.5}}
+              end={{x: 0.7, y: 0}}
+              colors={['#53A9DA', '#71C6D9']}
+              style={style.linearGradient123}>
+              <Text style={style.w3}>Log In</Text>
+            </LinearGradient>
           </TouchableOpacity>
+          <View style={style.w33}>
+            <Text style={style.w22}>
+              _______________ Or continue with _______________
+            </Text>
+          </View>
+
+          <View style={style.w4}>
+            <TouchableOpacity>
+              <Image
+                source={require('../../Assest/Images/facebook.png')}
+                style={style.w5}
+              />
+            </TouchableOpacity>
+            <TouchableOpacity style={style.w6}>
+              <Image
+                source={require('../../Assest/Images/twiter.png')}
+                style={style.w5}
+              />
+            </TouchableOpacity>
+            <TouchableOpacity style={style.w6}>
+              <Image
+                source={require('../../Assest/Images/Google.png')}
+                style={style.w5}
+              />
+            </TouchableOpacity>
+          </View>
+          <View style={style.w7}>
+            <View>
+              <Text style={style.w8}>Don’t Have An Account</Text>
+            </View>
+            <TouchableOpacity
+              style={{marginLeft: 4}}
+              onPress={() => navigation.navigate('SignupScreen')}>
+              <Text style={style.w9}>Sign In</Text>
+            </TouchableOpacity>
+          </View>
         </View>
-      </View>
+      </ScrollView>
     </View>
   );
 };

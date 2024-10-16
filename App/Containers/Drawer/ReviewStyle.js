@@ -27,12 +27,14 @@ export const styles = StyleSheet.create({
     color: Color.black,
   },
   submitButton: {
-    height: 40,
-    width: '90%',
     backgroundColor: Color.button,
-    borderRadius: 16,
+    height: 48,
+    width: '92%',
+    marginLeft: '4%',
+    marginRight: '4%',
     alignItems: 'center',
     justifyContent: 'center',
+    borderRadius: 52,
   },
   submitButtonText: {
     fontSize: 14,

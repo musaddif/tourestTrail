@@ -4,6 +4,8 @@ import React from 'react';
 import {View, Text, TouchableOpacity, Image} from 'react-native';
 import style from '../../Containers/Drawer/CarScreenStyle';
 import TextTicker from 'react-native-text-ticker';
+import icons from '../../Assest/icons';
+import Color from '../../Theme/Color';
 
 const CarCard = ({onPress, user}) => {
   const image = user.imageURLs && user.imageURLs[0];
@@ -18,7 +20,7 @@ const CarCard = ({onPress, user}) => {
           <Text style={style.s6}>{user.Carname}</Text>
           <View style={style.s7}>
             <View style={style.s8}>
-              <Image source={require('../../Assest/Images/location.png')} />
+              <Image source={icons.location} style={style.loc12} />
             </View>
             <View style={style.s9}>
               <TextTicker
@@ -35,7 +37,7 @@ const CarCard = ({onPress, user}) => {
           <View style={style.s11}>
             <View style={style.s12}>
               <View style={style.s13}>
-                <Image source={require('../../Assest/Images/star.png')} />
+                <Image source={icons.star22} style={style.star222} />
               </View>
               <View style={style.s14}>
                 <Text style={style.s15}>{user.rating}</Text>

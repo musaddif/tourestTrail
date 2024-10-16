@@ -46,14 +46,12 @@ export default StyleSheet.create({
     opacity: 0.5,
   },
   view4: {
-    width: '90%',
+    width: '60%',
     marginLeft: '5%',
     marginRight: '5%',
     //height: '12%',
     height: 100,
-
-    paddingRight: 120,
-
+    borderRadius: 10,
     justifyContent: 'center',
   },
   text2: {fontSize: 24, color: Colors.black, fontWeight: '500'},
@@ -63,8 +61,8 @@ export default StyleSheet.create({
     elevation: 2,
     flexDirection: 'row',
     height: 48,
-    marginLeft: 8,
-    marginRight: 8,
+    marginLeft: 24,
+    marginRight: 24,
   },
   touch2: {
     alignItems: 'center',
@@ -111,6 +109,10 @@ export default StyleSheet.create({
   },
   v101: {height: 310, marginRight: 16},
   view42: {height: 90, justifyContent: 'center'},
+  icon11: {
+    height: 24,
+    width: 24,
+  },
   lastview: {
     height: 140,
 
@@ -150,7 +152,7 @@ export default StyleSheet.create({
     width: 205,
     //width: 205,
     borderRadius: 12,
-    elevation: 4,
+    elevation: 1,
   },
   v11: {
     marginLeft: 8,
@@ -170,6 +172,33 @@ export default StyleSheet.create({
     marginTop: 8,
     marginLeft: 8,
     height: 30,
+  },
+  startImageStyle: {
+    marginTop: 15,
+    backgroundColor: Colors.white,
+    borderRadius: 15,
+    height: 280,
+  },
+  saveicon22: {
+    height: 24,
+    width: 24,
+    tintColor: Colors.secondary,
+  },
+  loactionIcon: {
+    height: 24,
+    width: 24,
+    tintColor: Colors.secondary,
+  },
+  saveicon1: {
+    marginLeft: 40,
+    width: '30%',
+    backgroundColor: Colors.offlight,
+    height: 40,
+    width: 40,
+    borderRadius: 50,
+    marginTop: 7,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   v14: {width: '70%'},
   v15: {fontSize: 16, fontWeight: '600', color: Colors.black},
