@@ -22,6 +22,7 @@ import SeeMoreScreen from '../Containers/Drawer/SeeMoreScreen';
 import BioScreen from '../Containers/Drawer/About_Us';
 import More from '../Containers/Drawer/More';
 import SaveScreen from '../Containers/Drawer/SaveScreen';
+import AddRegistrationCar from '../Containers/Drawer/AddRegistrationCar';
 
 function HomeStack() {
   return (
@@ -31,6 +32,7 @@ function HomeStack() {
         component={HomeScreen}
         options={{headerShown: false}}
       />
+      <Stack.Screen name='AddRegistration' component={AddRegistrationCar}options={{title: 'Vehicle Registration Form'}}/>
       <Stack.Screen
         name="DetailPage"
         component={DetailPage}
@@ -39,7 +41,7 @@ function HomeStack() {
 
       <Stack.Screen name="Reviews" component={Review} />
       <Stack.Screen name="Maps" component={Map} />
-      <Stack.Screen name="Cars" component={CarScreen} options={{title: ''}} />
+      <Stack.Screen name="Cars" component={CarScreen} options={{title: 'Vehicles'}} />
       <Stack.Screen
         name="CarDetails"
         component={CarDetailScreen}
