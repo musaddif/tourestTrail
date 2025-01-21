@@ -7,7 +7,13 @@ import {
   Alert,
   StyleSheet,
   ScrollView,
+  TouchableOpacity,
+  Image
 } from 'react-native';
+
+import ImagePicker from 'react-native-image-crop-picker';
+
+
 
 const AddRegistrationCar = ({ navigation }) => {
   const [form, setForm] = useState({
@@ -18,8 +24,18 @@ const AddRegistrationCar = ({ navigation }) => {
     vehicleModel: '',
     vehicleNumber: '',
     licenseNumber: '',
+    category:"",
+    company:"",
+    speed:"",
+    seats:"",
+    model:"",
+    startingTime :"",
+    endingTime:"",
+    startingDay :"",
+    endingDay:"",
   });
-
+  const [imageUri, setImageUri] = useState()
+  const [documentImageUri, setDocumentImageUri] = useState()
   const handleInputChange = (field, value) => {
     setForm({ ...form, [field]: value });
   };
@@ -45,6 +61,76 @@ const AddRegistrationCar = ({ navigation }) => {
     Alert.alert('Success', 'Vehicle Registered Successfully!');
     navigation.goBack(); // Navigate back to the previous screen after submission
   };
+
+
+
+  const handleCamera = async () => {
+
+    ImagePicker.openCamera({
+      width: 300,
+      height: 400,
+      cropping: true,
+    }).then(image => {
+      setImageUri(image.path)
+    });
+
+  };
+  const handleGallery = () => {
+    ImagePicker.openPicker({
+      width: 300,
+      height: 400,
+      cropping: true
+    }).then(image => {
+      setImageUri(image.path)
+    });
+  }
+
+  const documentImageCamera = async () => {
+
+    ImagePicker.openCamera({
+      width: 300,
+      height: 400,
+      cropping: true,
+    }).then(image => {
+      setDocumentImageUri(image.path)
+    });
+
+  };
+  const documentImageGallery = () => {
+    ImagePicker.openPicker({
+      width: 300,
+      height: 400,
+      cropping: true
+    }).then(image => {
+      setDocumentImageUri(image.path)
+    });
+  }
+
+  const handleImage = () => {
+    Alert.alert(
+      'Select Image',
+      'Choose an option',
+      [
+        { text: 'Camera', onPress:handleCamera  },
+        { text: 'Gallery', onPress:  handleGallery },
+        { text: 'Cancel', style: 'cancel' },
+      ],
+      { cancelable: true }
+    );
+  }
+
+  const handleDocumentImage = () => {
+    Alert.alert(
+      'Select Image',
+      'Choose an option',
+      [
+        { text: 'Camera', onPress: documentImageCamera },
+        { text: 'Gallery', onPress: documentImageGallery },
+        { text: 'Cancel', style: 'cancel' },
+      ],
+      { cancelable: true }
+    );
+  }
 
   return (
     <ScrollView style={styles.container}>
@@ -108,9 +194,105 @@ const AddRegistrationCar = ({ navigation }) => {
         onChangeText={text => handleInputChange('licenseNumber', text)}
       />
 
+      <Text style={{ ...styles.title, fontSize: 20, textAlign: "left" }}>upload Vehicle Image</Text>
+      <View style={styles.imagePicker}>
+        <TouchableOpacity onPress={handleImage} style={styles.imagePickerButton}>
+          <Text style={{ margin: 2 }}>+ Add image</Text>
+
+        </TouchableOpacity>
+        {imageUri && (
+          <Image source={{ uri: imageUri }} style={styles.image} />
+        )}
+      </View>
+
+      <Text style={styles.label}>Category</Text>
+      <TextInput
+        style={styles.input}
+        placeholder="Category"
+        value={form.category}
+        onChangeText={text => handleInputChange('category', text)}
+      />
+
+<Text style={styles.label}>Company</Text>
+      <TextInput
+        style={styles.input}
+        placeholder="company"
+        value={form.company}
+        onChangeText={text => handleInputChange('company', text)}
+      />
+<Text style={styles.label}>Speed</Text>
+      <TextInput
+        style={styles.input}
+        placeholder="speed"
+        value={form.speed}
+        onChangeText={text => handleInputChange('speed', text)}
+      />
+
+<Text style={styles.label}>Model</Text>
+      <TextInput
+        style={styles.input}
+        placeholder="model"
+        value={form.model}
+        onChangeText={text => handleInputChange('model', text)}
+      />
+<Text style={styles.label}>Seats</Text>
+      <TextInput
+        style={styles.input}
+        placeholder="seats"
+        value={form.seats}
+        onChangeText={text => handleInputChange('seats', text)}
+      />
+
+<Text style={styles.label}>Timing</Text>
+<View  style={{flexDirection:"row",}}>
+      <TextInput
+         style={{...styles.input,width:"46%",marginRight:8}}
+        placeholder="startingTime"
+        value={form.startingTime}
+        onChangeText={text => handleInputChange('startingTime', text)}
+      />
+       <TextInput
+        style={{...styles.input,width:"46%",marginLeft:8}}
+        placeholder="end Time"
+        value={form.endingTime}
+        onChangeText={text => handleInputChange('endingTime', text)}
+      />
+</View>
+
+<Text style={styles.label}>Days for Booking</Text>
+<View  style={{flexDirection:"row",}}>
+      <TextInput
+         style={{...styles.input,width:"46%",marginRight:8}}
+        placeholder="start Day"
+        value={form.startingDay}
+        onChangeText={text => handleInputChange('startingDay', text)}
+      />
+       <TextInput
+        style={{...styles.input,width:"46%",marginLeft:8}}
+        placeholder="end Day"
+        value={form.endDay}
+        onChangeText={text => handleInputChange('endDay', text)}
+      />
+</View>
+
+
+<Text style={{ ...styles.title, fontSize: 20, textAlign: "left" }}>upload Vehicle Documents</Text>
+      <View style={styles.imagePicker}>
+        <TouchableOpacity onPress={handleDocumentImage} style={styles.imagePickerButton}>
+          <Text style={{ margin: 2 }}>+ Add image</Text>
+
+        </TouchableOpacity>
+        {imageUri && (
+          <Image source={{ uri: documentImageUri }} style={styles.image} />
+        )}
+      </View>
+
       <View style={styles.buttonContainer}>
         <Button title="Register" onPress={handleSubmit} />
+
       </View>
+
+
     </ScrollView>
   );
 };
@@ -121,6 +303,7 @@ const styles = StyleSheet.create({
     padding: 16,
     backgroundColor: '#f5f5f5',
   },
+
   title: {
     fontSize: 24,
     fontWeight: 'bold',
@@ -139,9 +322,36 @@ const styles = StyleSheet.create({
     marginBottom: 15,
     backgroundColor: '#fff',
   },
+
   buttonContainer: {
     marginTop: 20,
+    marginBottom: 15,
   },
+
+  imagePicker: {
+    width: "100%",
+    height: 300,
+    borderRadius: 5,
+    borderStyle: "dotted",
+    borderWidth: 1,
+  },
+  image: {
+    marginTop: 5,
+    width: "98%",
+    height: 250,
+    // resizeMode: 'contain',
+    alignSelf: "center",
+    borderRadius: 5
+
+  },
+  imagePickerButton: {
+    width: "30%",
+    height: 30,
+    borderRadius: 5,
+    borderStyle: "dotted",
+    borderWidth: 1,
+    margin: 5
+  }
 });
 
 export default AddRegistrationCar;

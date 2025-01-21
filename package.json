@@ -17,6 +17,7 @@
     "react-native": "0.70.7",
     "react-native-floating-action": "^1.22.0",
     "react-native-gesture-handler": "^1.10.3",
+    "react-native-image-crop-picker": "^0.40.3",
     "react-native-image-zoom-viewer": "^3.0.1",
     "react-native-linear-gradient": "^2.8.3",
     "react-native-maps": "^1.14.0",

@@ -112,10 +112,10 @@ const HomeScreen = ({navigation}) => {
             activeOpacity={0.7}
             onPress={() => navigation.navigate('Food')}>
             <View style={styles.v1}>
-              <Image source={icons.food} style={{height: 24, width: 24}} />
+              <Image source={icons.hospital} style={{height: 24, width: 24}} />
             </View>
             <View style={styles.v3}>
-              <Text style={styles.v4}>Food</Text>
+              <Text style={styles.v4}>Hospital</Text>
             </View>
           </TouchableOpacity>
           <TouchableOpacity

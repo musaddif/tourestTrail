@@ -17,7 +17,7 @@ import CarDetailScreen from '../Containers/Drawer/CarDetailScreen';
 import HotelScreen from '../Containers/Drawer/HotelScreen';
 import HotelDetailScreen from '../Containers/Drawer/HotelDetailScreen';
 import FoodScreen from '../Containers/Drawer/FoodScreen';
-import FoodDetailScreen from '../Containers/Drawer/FoodDetailScreen';
+import HospitalDetailScreen from '../Containers/Drawer/HospitalDetailScreen';
 import SeeMoreScreen from '../Containers/Drawer/SeeMoreScreen';
 import BioScreen from '../Containers/Drawer/About_Us';
 import More from '../Containers/Drawer/More';
@@ -56,11 +56,11 @@ function HomeStack() {
       <Stack.Screen
         name="Food"
         component={FoodScreen}
-        options={{title: 'Restaurants'}}
+        options={{title: 'Hospitals'}}
       />
       <Stack.Screen
         name="FoodDetail"
-        component={FoodDetailScreen}
+        component={HospitalDetailScreen}
         options={{headerShown: false}}
       />
       <Stack.Screen

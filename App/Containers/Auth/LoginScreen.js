@@ -127,7 +127,7 @@ const LoginScreen = ({navigation}) => {
                 style={style.w5}
               />
             </TouchableOpacity>
-            <TouchableOpacity style={style.w6}>
+            <TouchableOpacity style={style.w6}onPress={()=> navigation.navigate('AppStack')}>
               <Image
                 source={require('../../Assest/Images/twiter.png')}
                 style={style.w5}

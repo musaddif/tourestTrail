@@ -85,6 +85,8 @@ export default StyleSheet.create({
     flex: 1,
     backgroundColor: Color.white,
   },
+  j01:{height: 24, width: 24},
+  j02:{height: 28, width: 28},
   v18: {marginTop: 16, marginLeft: 40, flexDirection: 'row'},
   v19: {justifyContent: 'center'},
   v20: {

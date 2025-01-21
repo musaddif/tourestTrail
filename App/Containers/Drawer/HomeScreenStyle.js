@@ -90,9 +90,19 @@ export default StyleSheet.create({
     height: '100%',
     justifyContent: 'center',
   },
+  v11: {
+    backgroundColor: Colors.light,
+    height: 40,
+    left:10,
+    width: 40,
+    borderRadius: 50,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
   v1: {
     backgroundColor: Colors.light,
     height: 40,
+    
     width: 40,
     borderRadius: 50,
     justifyContent: 'center',
@@ -101,7 +111,7 @@ export default StyleSheet.create({
   mv: {flexDirection: 'column', borderRadius: 5, marginLeft: 16},
   v2: {width: 24, height: 24},
   v3: {width: 60, height: 40},
-  v4: {fontSize: 16, fontWeight: '400', color: Colors.black, marginLeft: '5%'},
+  v4: {fontSize: 13, fontWeight: '400', color: Colors.black, marginLeft: '5%'},
   mvm: {
     flexDirection: 'column',
     marginLeft: 30,

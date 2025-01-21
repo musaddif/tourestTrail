@@ -23,6 +23,7 @@ export const sedan = require('./Images/sedan.png');
 export const electercity = require('./Images/electercity.png');
 export const foods = require('./Images/foods.png');
 export const time = require('./Images/time-left.png');
+export const hospital=require('./Images/hospital.png');
 
 export default {
   telephone,
@@ -40,6 +41,7 @@ export default {
   car,
   hotel,
   food,
+   hospital,
   star22,
   location,
   save,

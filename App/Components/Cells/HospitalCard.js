@@ -5,8 +5,10 @@ import {View, Text, TouchableOpacity, Image} from 'react-native';
 import style from '../../Containers/Drawer/CarScreenStyle';
 import TextTicker from 'react-native-text-ticker';
 import icons from '../../Assest/icons';
+import LinearGradient from 'react-native-linear-gradient';
+import Colors from '../../Theme/Color';
 
-const FoodCard = ({onPress, user}) => {
+const HospitalCard = ({onPress, user}) => {
   const image = user.imageURLs && user.imageURLs[0];
 
   return (
@@ -38,7 +40,7 @@ const FoodCard = ({onPress, user}) => {
               <Image source={icons.time} style={style.star222} />
             </View>
             <View style={style.s14}>
-              <Text style={style.s15}>{user.time} min</Text>
+              <Text style={style.s15}>{user.time}</Text>
             </View>
           </View>
           <View style={style.s11}>
@@ -46,17 +48,34 @@ const FoodCard = ({onPress, user}) => {
               <View style={style.s13}>
                 <Image source={icons.star22} style={style.star222} />
               </View>
-              <View style={style.s14}>
+              <View style={{width: '45%', height: 20, marginTop: 8}}>
                 <Text style={style.s15}>{user.rating}</Text>
               </View>
             </View>
 
-            <TouchableOpacity
-              onPress={onPress}
-              activeOpacity={0.7}
-              style={style.s16}>
-              <Text style={style.s17}>Join Us</Text>
-            </TouchableOpacity>
+           
+            <TouchableOpacity onPress={onPress} activeOpacity={0.7} style={{ width: '46%', height: 32,marginTop:10 }}>
+            <LinearGradient
+           start={{ x: 0.4, y: 0.5 }}
+            end={{ x: 0.7, y: 0 }}
+            colors={['#53A9DA', '#71C6D9']}
+             style={{
+             flex: 1,
+             justifyContent: 'center', 
+             alignItems: 'center', 
+             borderRadius: 8, 
+             }}>
+           <Text
+             style={{
+             fontSize: 12,
+             fontWeight: '500',
+             color: Colors.white,
+             }}>
+              Visit Now
+           </Text>
+            </LinearGradient>
+          </TouchableOpacity>
+
           </View>
         </View>
       </View>
@@ -64,4 +83,4 @@ const FoodCard = ({onPress, user}) => {
   );
 };
 
-export default FoodCard;
+export default HospitalCard;

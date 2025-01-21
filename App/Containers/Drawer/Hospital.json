@@ -1,0 +1,20 @@
+[
+  {
+    "Hotelname": "IQBAL Medical Centre Orakzai",
+
+    "location": "Feroz khel Header Quater Orakzai",
+    "rating": 4.5,
+    "time": "24 HOURS (Open)",
+    
+    "description": "With fresh recipes, cooking tips, DIY inspiration and more, our blog showcases our best ideas for menu planning, meal prepping, and enjoying good food.",
+    "Tel": "0925 650011",
+    "contory": "Pakistan",
+    "title": " ",
+    "city": "Orakzai",
+    "District": "Orakzai",
+    "imageURLs": [
+"https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+"https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+"https://images.pexels.com/photos/70497/pexels-photo-70497.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"    ]
+  }
+]

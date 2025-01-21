@@ -178,12 +178,12 @@ const CarDetailScreen = ({navigation, route}) => {
                   ' Hi *---From Tourists Trail----*  I need a rid ',
                 )
               }>
-              <Image source={icons.whatsapp} style={{height: 24, width: 24}} />
+              <Image source={icons.whatsapp} style={styles.j01} />
             </TouchableOpacity>
           </View>
           <View style={styles.v17}>
             <TouchableOpacity onPress={() => openPhone(data.phoneNumber)}>
-              <Image source={icons.phone} style={{height: 28, width: 28}} />
+              <Image source={icons.phone} style={styles.j02} />
             </TouchableOpacity>
           </View>
         </View>

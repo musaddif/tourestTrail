@@ -13,8 +13,8 @@ import Colors from '../../Theme/Color';
 import Feather from 'react-native-vector-icons/Feather';
 import styles from './HomeScreenStyle';
 import style from './CarScreenStyle';
-import Places from './Food.json';
-import FoodCard from '../../Components/Cells/FoodCard';
+import Places from './Hospital.json';
+import HospitalCard from '../../Components/Cells/HospitalCard';
 
 const FoodScreen = ({navigation}) => {
   const [name, setName] = useState('');
@@ -33,7 +33,7 @@ const FoodScreen = ({navigation}) => {
                 </TouchableOpacity>
                 <TextInput
                   style={styles.text5}
-                  placeholder="Search"
+                  placeholder="Search Hospital"
                   value={name}
                   color="black"
                   keyboardType="email-address"
@@ -45,7 +45,7 @@ const FoodScreen = ({navigation}) => {
               showsVerticalScrollIndicator={false}
               data={Places}
               renderItem={({item}) => (
-                <FoodCard
+                <HospitalCard
                   user={item}
                   onPress={() => navigation.navigate('FoodDetail', {item})}
                 />

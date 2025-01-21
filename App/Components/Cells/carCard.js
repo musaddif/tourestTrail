@@ -2,7 +2,7 @@
 
 import React from 'react';
 import {View, Text, TouchableOpacity, Image} from 'react-native';
-import style from '../../Containers/Drawer/CarScreenStyle';
+import style from '../../Components/Cells/carCardStyle';
 import TextTicker from 'react-native-text-ticker';
 import icons from '../../Assest/icons';
 import Color from '../../Theme/Color';
@@ -43,21 +43,22 @@ const CarCard = ({onPress, user}) => {
                 <Text style={style.s15}>{user.rating}</Text>
               </View>
             </View>
-            <TouchableOpacity
-              onPress={onPress}
-              activeOpacity={0.7}
-              style={style.s16}>
-              <Text style={style.s17}>Book Now</Text>
-            </TouchableOpacity>
+           
           </View>
-          <View style={style.s18}>
+         <View style={{flexDirection:"row",width:"100%"}}>
+         <View style={style.s18}>
             <View style={style.s19}>
               <Text style={style.s20}>{user.price}</Text>
             </View>
             <View style={style.s21}>
-              <Text style={style.s22}>/ Day</Text>
+              <Text style={style.s22}>Per Day</Text>
             </View>
           </View>
+          <View style={style.s33}>
+          <TouchableOpacity onPress={onPress} activeOpacity={0.7} style={style.s34}>
+            <Text style={style.s35}>Book Now</Text></TouchableOpacity>
+            </View>
+         </View>
         </View>
       </View>
     </View>
