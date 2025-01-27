@@ -1,20 +1,118 @@
 [
   {
-    "Hotelname": "IQBAL Medical Centre Orakzai",
+    "Hospitalname": "Tehsil Headquarter Hospital Kalaya Orakzai",
 
-    "location": "Feroz khel Header Quater Orakzai",
+    "location": "Kalaya, Near District Head Quater Orakzai",
     "rating": 4.5,
-    "time": "24 HOURS (Open)",
-    
-    "description": "With fresh recipes, cooking tips, DIY inspiration and more, our blog showcases our best ideas for menu planning, meal prepping, and enjoying good food.",
-    "Tel": "0925 650011",
-    "contory": "Pakistan",
-    "title": " ",
-    "city": "Orakzai",
+    "time": "8AM:5PM (Open)",
+    "services": [
+      "Emergency Services",
+      "Advanced Technologies",
+      "Specialized Departments",
+      "24/7 Pharmacy",
+      "Patient-friendly environment"
+    ],
     "District": "Orakzai",
+    "phone":"09253688887",
+    "mapUrl":"https://maps.app.goo.gl/hTCoSDKWsSEAN79H6",
     "imageURLs": [
-"https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-"https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-"https://images.pexels.com/photos/70497/pexels-photo-70497.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"    ]
+      "https://images.pexels.com/photos/236380/pexels-photo-236380.jpeg?auto=compress&cs=tinysrgb&w=600",
+"https://images.pexels.com/photos/3844581/pexels-photo-3844581.jpeg?auto=compress&cs=tinysrgb&w=600",
+"https://images.pexels.com/photos/207601/pexels-photo-207601.jpeg?auto=compress&cs=tinysrgb&w=600",
+"https://images.pexels.com/photos/1164531/pexels-photo-1164531.jpeg?auto=compress&cs=tinysrgb&w=600"
+   ]
+  },
+  {
+    "Hospitalname": "District Headquarter Hospital, Mishti Mela",
+
+    "location": "Mishti Mela, Orakzai Agency, Khyber Pakhtunkhwa, Pakistan",
+    "rating": 4.9,
+    "time": "24 Hour (Open)",
+    "services": [
+      "Emergency Services",
+      "Advanced Technologies",
+      "Specialized Departments",
+      "24/7 Pharmacy",
+      "Patient-friendly environment"
+    ],
+    "District": "Orakzai",
+    "phone":"03058684260",
+    "mapUrl":"https://maps.app.goo.gl/Fb4LNmZ9jDr65EYy8",
+    "imageURLs": [
+      "https://images.pexels.com/photos/3844581/pexels-photo-3844581.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "https://images.pexels.com/photos/236380/pexels-photo-236380.jpeg?auto=compress&cs=tinysrgb&w=600",
+"https://images.pexels.com/photos/207601/pexels-photo-207601.jpeg?auto=compress&cs=tinysrgb&w=600",
+"https://images.pexels.com/photos/1164531/pexels-photo-1164531.jpeg?auto=compress&cs=tinysrgb&w=600"
+   ]
+  },
+  {
+    "Hospitalname": "Daboori Hospital, District uper Orakzai",
+
+    "location": "Daboori Adda Hospital, Daboori Mela, Orakzai Agency, Khyber Pakhtunkhwa, Pakistan",
+    "rating": 4.3,
+    "time": "8AM:5PM (Open)",
+    "services": [
+      "Emergency Services",
+      "Advanced Technologies",
+      "Specialized Departments",
+      "24/7 Pharmacy",
+      "Patient-friendly environment"
+    ],
+    "District": "Orakzai",
+    "phone":"",
+    "mapUrl":"https://maps.app.goo.gl/N9iQCrNLZ2ABQDgz8",
+    "imageURLs": [
+      "https://images.pexels.com/photos/207601/pexels-photo-207601.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "https://images.pexels.com/photos/236380/pexels-photo-236380.jpeg?auto=compress&cs=tinysrgb&w=600",
+"https://images.pexels.com/photos/3844581/pexels-photo-3844581.jpeg?auto=compress&cs=tinysrgb&w=600",
+"https://images.pexels.com/photos/1164531/pexels-photo-1164531.jpeg?auto=compress&cs=tinysrgb&w=600"
+   ]
+  },
+  {
+    "Hospitalname": "THQ Hospital Ghiljo District upper Orakzai",
+
+    "location": "Khadizai Bazar, Orakzai Agency, Khyber Pakhtunkhwa, Pakistan",
+    "rating": 4.4,
+    "time": "8AM:5PM (Open)",
+    "services": [
+      "Emergency Services",
+      "Advanced Technologies",
+      "Specialized Departments",
+      "24/7 Pharmacy",
+      "Patient-friendly environment"
+    ],
+    "District": "Orakzai",
+    "phone":"",
+    "mapUrl":"https://maps.app.goo.gl/hTCoSDKWsSEAN79H6",
+    "imageURLs": [
+      "https://images.pexels.com/photos/1164531/pexels-photo-1164531.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "https://images.pexels.com/photos/236380/pexels-photo-236380.jpeg?auto=compress&cs=tinysrgb&w=600",
+"https://images.pexels.com/photos/3844581/pexels-photo-3844581.jpeg?auto=compress&cs=tinysrgb&w=600",
+"https://images.pexels.com/photos/207601/pexels-photo-207601.jpeg?auto=compress&cs=tinysrgb&w=600"
+
+   ]
+  },
+  {
+    "Hospitalname": "BHU hospital kadda bazar",
+
+    "location": "Kalaya, Orakzai Agency, Khyber Pakhtunkhwa, Pakistan",
+    "rating": 4.5,
+    "time": "8AM:5PM (Open)",
+    "services": [
+      "Emergency Services",
+      "Advanced Technologies",
+      "Specialized Departments",
+      "24/7 Pharmacy",
+      "Patient-friendly environment"
+    ],
+    "District": "Orakzai",
+    "phone":"03061581490",
+    "mapUrl":"https://maps.app.goo.gl/QVX3XRJMuNuh4QXY6",
+    "imageURLs": [
+      "https://images.pexels.com/photos/3786157/pexels-photo-3786157.jpeg?auto=compress&cs=tinysrgb&w=600",
+"https://images.pexels.com/photos/3844581/pexels-photo-3844581.jpeg?auto=compress&cs=tinysrgb&w=600",
+"https://images.pexels.com/photos/207601/pexels-photo-207601.jpeg?auto=compress&cs=tinysrgb&w=600",
+"https://images.pexels.com/photos/1164531/pexels-photo-1164531.jpeg?auto=compress&cs=tinysrgb&w=600"
+   ]
   }
 ]

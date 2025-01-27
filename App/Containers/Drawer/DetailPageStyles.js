@@ -34,9 +34,7 @@ const styles = StyleSheet.create({
   smallImagesContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-
-    height: 110,
-    // alignItems: 'center',
+    height: 100,
     padding: 10,
   },
   smallImage: {
@@ -55,8 +53,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     padding: 10,
     marginLeft: 24,
-    marginTop: 40,
+    marginTop: 10,
     marginRight: 24,
+    
   },
   detailHeader: {
     width: '70%',

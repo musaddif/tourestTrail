@@ -24,7 +24,7 @@ const CarScreen = ({ navigation }) => {
     {
       text: 'Add Vehicle',
       color: "#01B2B2", // Button background color
-      icon: icons.car, // Ensure this is a properly styled and colored icon
+      icon: icons.car, 
       name: 'bt_add',
       position: 1,
     },

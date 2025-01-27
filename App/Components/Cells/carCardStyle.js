@@ -67,11 +67,13 @@ export default StyleSheet.create({
     color: Colors.white,
   },
   s18: {width: '35%', flexDirection: 'column'},
+  BooknowContanir:{flexDirection:"row",width:"100%"},
   s19: {
-    width: '90%',
+    width: '100%',
     height: 25,
     marginTop: 1,
     justifyContent: 'center',
+  
   },
   s20: {
     fontSize: 14,

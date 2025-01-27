@@ -110,6 +110,13 @@ export default StyleSheet.create({
           j15:{height: 24, width: 24,tintColor:Color.secondary},
           j16:{width:'10%',justifyContent:'center'},
           j17:{width:'90%',justifyContent:'center'},
+          
+          servicesContainer: {
+            marginVertical: 10,
+          },
+         
+         
+          
           j18: {
               backgroundColor: Color.button,
               height: 48,

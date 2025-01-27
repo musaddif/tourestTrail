@@ -104,7 +104,7 @@ export default StyleSheet.create({
   },
   w2: {alignItems: 'center', marginTop: 30},
   w3: {fontSize: 16, color: 'white', fontWeight: '500'},
-  w33: {alignItems: 'center', marginTop: 24},
+  w33: {alignItems: 'center', marginTop: 24,width:'100%'},
   w22: {
     fontFamily: 'Poppins',
     fontSize: 14,
@@ -125,7 +125,8 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 105,
+
+    height:180,
   },
   w8: {fontSize: 16, color: 'black', fontWeight: '500'},
   w9: {color: '#4361EE', fontSize: 16, fontWeight: '500'},

@@ -15,9 +15,20 @@ import styles from './HomeScreenStyle';
 import style from './CarScreenStyle';
 import Places from './Hospital.json';
 import HospitalCard from '../../Components/Cells/HospitalCard';
+import { FloatingAction } from 'react-native-floating-action';
+import icons from '../../Assest/icons'; 
 
 const FoodScreen = ({navigation}) => {
   const [name, setName] = useState('');
+    const actions = [
+      {
+        text: 'Add Hospital',
+        color: "#01B2B2", // Button background color
+        icon: icons.hospital, // Ensure this is a properly styled and colored icon
+        name: 'bt_add',
+        position: 1,
+      },
+    ];
 
   const show = () => {
     Alert.alert('Show Name: ', name);
@@ -50,9 +61,18 @@ const FoodScreen = ({navigation}) => {
                   onPress={() => navigation.navigate('FoodDetail', {item})}
                 />
               )}
-              contentContainerStyle={{paddingBottom: 200}}
+              contentContainerStyle={{paddingBottom: 150}}
             />
           </View>
+              <FloatingAction
+                      actions={actions}
+                      color="#01B2B2" // Set the FAB color
+                      onPressItem={name => {
+                        if (name === 'bt_add') {
+                          navigation.navigate('RegistrationHospital'); // Navigate to Add Registration Form
+                        }
+                      }}
+                    />
         </View>
   );
 };

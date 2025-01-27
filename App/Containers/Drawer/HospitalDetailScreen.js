@@ -1,4 +1,4 @@
-import React, {useEffect, useState, useRef} from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import {
   View,
   Image,
@@ -15,26 +15,36 @@ import FavouriteTag from '../../Components/Cells/FavouriteTag';
 import styles from './HospitalDetailScreenStyle';
 import icons from '../../Assest/icons';
 import LinearGradient from 'react-native-linear-gradient';
-const {width, height} = Dimensions.get('window');
 
-const HospitalDetailScreen = ({navigation, route}) => {
+const { width, height } = Dimensions.get('window');
+
+const HospitalDetailScreen = ({ navigation, route }) => {
   const [isFavorite, setIsFavorite] = useState(false);
   const [data, setData] = useState({});
   const [description, setDescription] = useState('');
   const [location, setLocation] = useState('');
   const [phone, setPhone] = useState('');
-  const [hotelname, setHotelname] = useState('');
+  const [Hospitalname, setHospitalname] = useState('');
+  const [District, setdistrict] = useState('');
+  const [services, setServices] = useState([]);
+  const [time, setTime] = useState('');
   const [currentIndex, setCurrentIndex] = useState(0);
   const scrollViewRef = useRef(null);
+  const [mapUrl, setMapUrl] = useState('');
 
   useEffect(() => {
-    const {item} = route.params;
+    const { item } = route.params;
     if (item) {
+      console.log(item.mapUrl); // Debug to see if mapUrl is passed
       setData(item);
       setDescription(item.description || '');
-      setHotelname(item.hotelname || '');
+      setHospitalname(item.Hospitalname || '');
+      setTime(item.time || '');
       setLocation(item.location || '');
-      setPhone(item.phone || ''); 
+      setdistrict(item.District || '');
+      setPhone(item.phone || '');
+      setServices(item.services || []);
+      setMapUrl(item.mapUrl || '');  // Ensure mapUrl is set from the passed data
     }
   }, [route.params]);
 
@@ -51,7 +61,7 @@ const HospitalDetailScreen = ({navigation, route}) => {
         }
         return nextIndex;
       });
-    }, 3000); // Change image every 4 seconds
+    }, 3000); // Change image every 3 seconds
 
     return () => clearInterval(interval);
   }, [data.imageURLs]);
@@ -63,12 +73,23 @@ const HospitalDetailScreen = ({navigation, route}) => {
   const onButtonPress = () => {
     setIsFavorite(!isFavorite);
   };
-   const openPhone = phoneNumber => {
-      const url = `tel:${phoneNumber}`;
-      Linking.openURL(url).catch(err =>
-        console.error("Couldn't open phone dialer", err),
+
+  const openPhone = phoneNumber => {
+    const url = `tel:${phoneNumber}`;
+    Linking.openURL(url).catch(err =>
+      console.error("Couldn't open phone dialer", err),
+    );
+  };
+
+  const openMap = () => {
+    if (mapUrl) {
+      Linking.openURL(mapUrl).catch((err) =>
+        console.error('Failed to open map URL:', err)
       );
-    };
+    } else {
+      console.warn('No map URL available. Map URL:', mapUrl);
+    }
+  };
 
   const handleScroll = event => {
     const scrollPosition = event.nativeEvent.contentOffset.x;
@@ -77,118 +98,132 @@ const HospitalDetailScreen = ({navigation, route}) => {
   };
 
   return (
-    <ScrollView style={styles.container}>
-      <View style={styles.headerImageContainer}>
-        <ScrollView
-          horizontal
-          pagingEnabled
-          showsHorizontalScrollIndicator={false}
-          onScroll={handleScroll}
-          scrollEventThrottle={16}
-          ref={scrollViewRef}>
-          {data.imageURLs &&
-            data.imageURLs.map((uri, index) => (
-              <Image key={index} source={{uri}} style={style.headerImage} />
-            ))}
-        </ScrollView>
-        <View style={styles.headerButtonsContainer}>
-          <GoBackComponent onPress={goBackButton} style={styles.headerButton} />
-          <FavouriteTag
-            onPress={onButtonPress}
-            loading={false}
-            isFavorite={isFavorite}
-            style={styles.headerButton}
-          />
-        </View>
-        <View style={styles.pagination}>
-          {data.imageURLs &&
-            data.imageURLs.map((_, index) => (
-              <View
-                key={index}
-                style={[
-                  styles.paginationDot,
-                  index === currentIndex
-                    ? styles.activeDot
-                    : styles.inactiveDot,
-                ]}
-              />
-            ))}
-        </View>
-      </View>
-     <View style={{marginLeft:'4%',marginRight:'4%'}}>
-     <View style={styles.detailsContainer1}>
-          <View style={styles.detailHeader2}>
-            <Text style={styles.DR3}>Detail</Text>
+    <View style={styles.container}>
+      <ScrollView>
+        <View style={styles.headerImageContainer}>
+          <ScrollView
+            horizontal
+            pagingEnabled
+            showsHorizontalScrollIndicator={false}
+            onScroll={handleScroll}
+            scrollEventThrottle={16}
+            ref={scrollViewRef}>
+            {data.imageURLs &&
+              data.imageURLs.map((uri, index) => (
+                <Image key={index} source={{ uri }} style={style.headerImage} />
+              ))}
+          </ScrollView>
+          <View style={styles.headerButtonsContainer}>
+            <GoBackComponent onPress={goBackButton} style={styles.headerButton} />
+            <FavouriteTag
+              onPress={onButtonPress}
+              loading={false}
+              isFavorite={isFavorite}
+              style={styles.headerButton}
+            />
           </View>
-          <TouchableOpacity
-            activeOpacity={0.7}
-            style={styles.reviewButton4}
-            onPress={() => navigation.navigate('Reviews')}>
-            <Text style={styles.DR3}>Review</Text>
+          <View style={styles.pagination}>
+            {data.imageURLs &&
+              data.imageURLs.map((_, index) => (
+                <View
+                  key={index}
+                  style={[
+                    styles.paginationDot,
+                    index === currentIndex
+                      ? styles.activeDot
+                      : styles.inactiveDot,
+                  ]}
+                />
+              ))}
+          </View>
+        </View>
+        <View style={{ marginLeft: '4%', marginRight: '4%' }}>
+          <View style={styles.detailsContainer1}>
+            <View style={styles.detailHeader2}>
+              <Text style={styles.DR3}>Detail</Text>
+            </View>
+            <TouchableOpacity
+              activeOpacity={0.7}
+              style={styles.reviewButton4}
+              onPress={() => navigation.navigate('Reviews')}>
+              <Text style={styles.DR3}>Review</Text>
+            </TouchableOpacity>
+          </View>
+          <View style={styles.j1}>
+            <View style={styles.j2}>
+              <Text style={styles.j3}>{Hospitalname}</Text>
+            </View>
+            <View style={styles.j4}>
+              <View style={styles.j5}>
+                <Image source={icons.star} style={styles.j6} />
+              </View>
+              <View style={styles.j7}>
+                <Text style={styles.j8}>4.2</Text>
+              </View>
+            </View>
+          </View>
+          <View style={styles.j9}>
+            <Text style={styles.j10}>Hospital,{District}</Text>
+          </View>
+          <View style={style.j9}>
+            <Text style={styles.DR3}>Services</Text>
+          </View>
+          <View style={styles.servicesContainer}>
+            {services.map((service, index) => (
+              <Text key={index} style={styles.j12}>
+                {service}
+              </Text>
+            ))}
+          </View>
+          <View style={styles.j13}>
+            <Text style={styles.DR3}>Overview</Text>
+          </View>
+          <View style={styles.j14}>
+            <View style={styles.j16}>
+              <Image source={icons.location} style={styles.j15} />
+            </View>
+            <View style={styles.j17}>
+              <Text style={styles.j12}>{location}</Text>
+            </View>
+          </View>
+          <TouchableOpacity onPress={() => openPhone(data.phoneNumber)}>
+            <View style={styles.j14}>
+              <View style={styles.j16}>
+                <Image source={icons.phone} style={styles.j15} />
+              </View>
+              <View style={styles.j17}>
+                <Text style={styles.j12}>{phone}</Text>
+              </View>
+            </View>
           </TouchableOpacity>
+          <View style={styles.j14}>
+            <View style={styles.j16}>
+              <Image source={icons.time} style={styles.j15} />
+            </View>
+            <View style={styles.j17}>
+              <Text style={styles.j12}>{time}</Text>
+            </View>
+          </View>
         </View>
-        <View style={styles.j1}>
-          <View style={styles.j2}><Text style={styles.j3}>IQBAL Medical Centre Orakzai</Text></View>
-         <View style={styles.j4}>
-        <View style={styles.j5}>
-          <Image source={icons.star} style={styles.j6} />
-        </View>
-        <View style={styles.j7}><Text style={styles.j8}>4.2</Text></View>
-         </View>
-        </View>
-        <View style={styles.j9}><Text style={styles.j10}>General Hospital</Text></View>
-        <View style={style.j9}>
-          <Text style={styles.DR3}>Services</Text>
-        </View>
-        <View style={styles.j11}>
-            <Text style={styles.j12}>Emergency Services.</Text>
-            <Text style={styles.j12}>Advanced Technologies.</Text>
-            <Text style={styles.j12}>Specialized Departments</Text>
-            <Text style={styles.j12}>24/7 Pharmacy.</Text>
-            <Text style={styles.j12}>Patient-friendly environment.</Text>
-        </View>
-        <View style={styles.j13}>
-          <Text style={styles.DR3}>Overview</Text>
-        </View>
-        <View style={styles.j14}>
-        <View style={styles.j16}><Image source={icons.location} style={styles.j15} /></View>
-        <View style={styles.j17}>
-          <Text style={styles.j12}>Utman khel, District Lower Orakzai</Text>
-        </View>
-        </View>
-       <TouchableOpacity onPress={() => openPhone(data.phoneNumber)}>
-       <View style={styles.j14}>
-        <View style={styles.j16}><Image source={icons.phone} style={styles.j15} /></View>
-        <View style={styles.j17}>
-          <Text style={styles.j12}>03352000832</Text>
-        </View>
-        </View>
-       </TouchableOpacity>
-       <View style={styles.j14}>
-        <View style={styles.j16}><Image source={icons.time} style={styles.j15} /></View>
-        <View style={styles.j17}>
-          <Text style={styles.j12}>24 HOURS (Open)</Text>
-        </View>
-        </View>
-         
-     </View>
-     <TouchableOpacity
-                  activeOpacity={0.8}
-                  onPress={() => navigation.navigate('Maps')}>
-                  <LinearGradient
-                    start={{x: 0.4, y: 0.5}}
-                    end={{x: 0.7, y: 0}}
-                    colors={['#53A9DA', '#71C6D9']}
-                    style={styles.j18}>
-                    <Text style={styles.j19}>Explore</Text>
-                  </LinearGradient>
-                </TouchableOpacity>
-      <View style={{marginBottom: 20}}></View>
-    </ScrollView>
+      </ScrollView>
+      <TouchableOpacity
+        activeOpacity={0.8}
+        onPress={openMap} // Directly call openMap here
+      >
+        <LinearGradient
+          start={{ x: 0.4, y: 0.5 }}
+          end={{ x: 0.7, y: 0 }}
+          colors={['#53A9DA', '#71C6D9']}
+          style={styles.j18}>
+          <Text style={styles.j19}>Explore</Text>
+        </LinearGradient>
+      </TouchableOpacity>
+      <View style={{ marginBottom: 10 }}></View>
+    </View>
   );
 };
-const style = StyleSheet.create({
 
+const style = StyleSheet.create({
   headerImage: {
     width,
     height: height * 0.4,
@@ -196,7 +231,6 @@ const style = StyleSheet.create({
     borderBottomLeftRadius: 20,
     borderBottomRightRadius: 20,
   },
- 
 });
 
 export default HospitalDetailScreen;

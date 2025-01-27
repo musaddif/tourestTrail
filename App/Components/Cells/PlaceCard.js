@@ -1,5 +1,3 @@
-// UserCard.js
-
 import React from 'react';
 import {View, Text, StyleSheet, TouchableOpacity, Image} from 'react-native';
 import styles from '../../Containers/Drawer/HomeScreenStyle';
@@ -7,7 +5,6 @@ import icons from '../../Assest/icons';
 import Color from '../../Theme/Color';
 const PlaceCard = ({onPress, user}) => {
   const image = user.imageURLs && user.imageURLs[0];
-  //console.log('user: ', image);
 
   return (
     <TouchableOpacity style={styles.v111} activeOpacity={0.9} onPress={onPress}>
@@ -19,11 +16,7 @@ const PlaceCard = ({onPress, user}) => {
         <View style={styles.v16}>
           <Image
             source={icons.save}
-            style={{
-              height: 24,
-              width: 24,
-              tintColor: Color.secondary,
-            }}
+            style={styles.saveimagestyle}
           />
         </View>
       </View>

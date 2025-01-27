@@ -24,7 +24,13 @@ export const electercity = require('./Images/electercity.png');
 export const foods = require('./Images/foods.png');
 export const time = require('./Images/time-left.png');
 export const hospital=require('./Images/hospital.png');
-
+export const mechanic=require('./Images/mechanic.png');
+export const PetrolPump=require('./Images/petrol-pump.png');
+export const Market=require('./Images/retail.png');
+export const Rescue1122 =require('./Images/ambulance.png');
+export const AboutUs = require('./Images/AboutUs.png');
+export const HomeIcon =require('./Images/HomeIcon.png');
+export const workshop =require('./Images/workshop.png');
 export default {
   telephone,
   time,
@@ -32,14 +38,21 @@ export default {
   electercity,
   foods,
   SecurityG,
+  AboutUs,
+  workshop,
   mailinbox,
+  Rescue1122,
+  HomeIcon,
   lock,
   user,
+  Market,
   whatsapp,
   phone,
   star,
   car,
   hotel,
+  mechanic,
+  PetrolPump,
   food,
    hospital,
   star22,

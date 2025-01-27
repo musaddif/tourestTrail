@@ -20,9 +20,17 @@ import FoodScreen from '../Containers/Drawer/FoodScreen';
 import HospitalDetailScreen from '../Containers/Drawer/HospitalDetailScreen';
 import SeeMoreScreen from '../Containers/Drawer/SeeMoreScreen';
 import BioScreen from '../Containers/Drawer/About_Us';
-import More from '../Containers/Drawer/More';
+import MoorScreen from '../Containers/Drawer/MoreScreen';
 import SaveScreen from '../Containers/Drawer/SaveScreen';
 import AddRegistrationCar from '../Containers/Drawer/AddRegistrationCar';
+import PertrolPumpScreen from '../Containers/Drawer/PetorlPumpScreen';
+import PetrolPumpDetailScreen from '../Containers/Drawer/PetrolPumpDetailScreen';
+import HotelRegistration from '../Containers/Drawer/AddRegistrationHotel';
+import AddRegistrationHospital from '../Containers/Drawer/AddRegistrationHospital';
+import AddRegistrationPetrolPump from '../Containers/Drawer/AddRegistrationPetrolPump';
+import MechanicsScreen from '../Containers/Drawer/MechanicsScreen';
+import AddWorkshopScreen from'../Containers/Drawer/AddWorkshopScreen';
+import MechanicsDetailScreen from '../Containers/Drawer/MechanicsDetailScreen';
 
 function HomeStack() {
   return (
@@ -38,21 +46,28 @@ function HomeStack() {
         component={DetailPage}
         options={{headerShown: false}}
       />
+      <Stack.Screen name='AddRegistrationHotel' component={HotelRegistration} options={{title: 'Hotel Registration Form'}}/>
 
       <Stack.Screen name="Reviews" component={Review} />
       <Stack.Screen name="Maps" component={Map} />
       <Stack.Screen name="Cars" component={CarScreen} options={{title: 'Vehicles'}} />
+      <Stack.Screen name ="RegistrationHospital" component={AddRegistrationHospital} options={{title: 'Register Hospital'}}/>
+      <Stack.Screen name="RegisterPetrolPump" component={AddRegistrationPetrolPump} options={{title: 'Register Petrol Pump'}}/>
       <Stack.Screen
         name="CarDetails"
         component={CarDetailScreen}
         options={{headerShown: false}}
       />
+      <Stack.Screen name='AddWorkshopScreens' component={AddWorkshopScreen}  options={{title: 'Add Your Workshop'}}/>
       <Stack.Screen name="Hotels" component={HotelScreen} />
       <Stack.Screen
         name="HotelDetail"
         component={HotelDetailScreen}
         options={{headerShown: false}}
       />
+      <Stack.Screen name='MechanicsScreens' component={MechanicsScreen} options={{title: 'Workshops'}}/>
+      <Stack.Screen name='PetrolPump' component={PertrolPumpScreen}  options={{title: 'Petrol Pumps'}}/>
+      <Stack.Screen name='MechanicsDetailScreens' component={MechanicsDetailScreen}  o options={{headerShown: false}}/>
       <Stack.Screen
         name="Food"
         component={FoodScreen}
@@ -64,10 +79,11 @@ function HomeStack() {
         options={{headerShown: false}}
       />
       <Stack.Screen
-        name="MoreScreen"
-        component={More}
-        options={{headerShown: false}}
+        name="MoreScreen1"
+        component={MoorScreen}
+        options={{title:'More'}}
       />
+      <Stack.Screen name="PetrolPumpDetailScree" component={PetrolPumpDetailScreen} options={{headerShown: false}}/>
       <Stack.Screen name="SaveScreen" component={SaveScreen} />
       <Stack.Screen
         name="SeeMore"

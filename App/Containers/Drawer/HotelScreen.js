@@ -15,9 +15,20 @@ import styles from './HomeScreenStyle';
 import style from './CarScreenStyle';
 import Places from './Hotel.json';
 import HotelCard from '../../Components/Cells/HotelCard';
-
+import icons from '../../Assest/icons';
+import { FloatingAction } from 'react-native-floating-action';
 const HotelScreen = ({navigation}) => {
   const [name, setName] = useState('');
+   const actions = [
+      {
+        text: 'Add Your Hotel',
+        color: "#01B2B2", // Button background color
+        icon: icons.hotel, // Ensure this is a properly styled and colored icon
+        name: 'bt_add',
+        
+        position: 1,
+      },
+    ];
 
   const show = () => {
     Alert.alert('Show Name: ', name);
@@ -50,9 +61,17 @@ const HotelScreen = ({navigation}) => {
               onPress={() => navigation.navigate('HotelDetail', {item})}
             />
           )}
-          contentContainerStyle={{paddingBottom: 200}}
+          contentContainerStyle={{paddingBottom: 100}}
         />
       </View>
+      <FloatingAction
+        actions={actions}
+        color="#01B2B2" 
+        onPressItem={name => {
+          if (name === 'bt_add') {
+            navigation.navigate('AddRegistrationHotel');           }
+        }}
+      />
     </View>
   );
 };

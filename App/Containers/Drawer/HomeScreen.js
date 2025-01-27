@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   TouchableOpacity,
   Text,
@@ -21,17 +21,20 @@ import Share from 'react-native-share';
 
 const windowHeight = Dimensions.get('window').height;
 
-const HomeScreen = ({navigation}) => {
+const HomeScreen = ({ navigation }) => {
   const [name, setName] = useState('');
 
+  // Show alert with name
   const show = () => {
-    Alert.alert('Show Name: ', name);
+    Alert.alert('Show Name:', name);
   };
+
+  // Handle sharing functionality
   const myCustomShare = async () => {
     const shareOptions = {
       title: 'Tourists Trail!',
       message:
-        'TalentTube Pak ... Click on the below link and Subscrib our chennal and Watch all Videos....Thanks:',
+        'TalentTube Pak ... Click on the below link and Subscribe to our channel to watch all videos. Thanks!',
       url: 'https://www.youtube.com/@TalentTubePak',
       failOnCancel: false,
     };
@@ -45,23 +48,26 @@ const HomeScreen = ({navigation}) => {
       Alert.alert('Error', error.message);
     }
   };
+
   return (
     <View style={styles.container}>
       <ScrollView>
+       
         <View style={styles.container2}>
-          <View style={styles.imageView}>
+          <TouchableOpacity activeOpacity={0.8} style={styles.imageView}>
             <Image
               source={require('../../Assest/Images/bhai.jpeg')}
               style={styles.image}
             />
-          </View>
+          </TouchableOpacity>
           <View style={styles.view}>
-            <Text style={styles.textView1}>Hi, Javed iqbal</Text>
+            <Text style={styles.textView1}>Hi, Javed Iqbal</Text>
           </View>
         </View>
 
+       
         <View style={styles.view4}>
-          <Text style={styles.text2}>Where do you want to Go ?</Text>
+          <Text style={styles.text2}>Where do you want to go?</Text>
         </View>
         <View style={styles.view42}>
           <View style={styles.view5}>
@@ -76,62 +82,32 @@ const HomeScreen = ({navigation}) => {
               keyboardType="email-address"
               onChangeText={text => setName(text)}
             />
-            <View style={styles.touch22}>
-              <TouchableOpacity style={styles.touch3}>
-                <Feather name="mic" size={24} color={Colors.secondary} />
-              </TouchableOpacity>
-            </View>
+            <TouchableOpacity style={styles.touch3}>
+              <Feather name="mic" size={24} color={Colors.secondary} />
+            </TouchableOpacity>
           </View>
         </View>
-        <View style={styles.mview}>
-          <TouchableOpacity
-            style={styles.mv}
-            activeOpacity={0.7}
-            onPress={() => navigation.navigate('Cars')}>
-            <View style={styles.v1}>
-              <Image source={icons.car} style={{height: 24, width: 24}} />
-            </View>
-            <View style={styles.v3}>
-              <Text style={styles.v4}>Car</Text>
-            </View>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.mvm}
-            activeOpacity={0.7}
-            onPress={() => navigation.navigate('Hotels')}>
-            <View style={styles.v1}>
-              <Image source={icons.hotel} style={{height: 28, width: 28}} />
-            </View>
-            <View style={styles.v3}>
-              <Text style={styles.v4}>Hotel</Text>
-            </View>
-          </TouchableOpacity>
 
-          <TouchableOpacity
-            style={styles.mvm}
-            activeOpacity={0.7}
-            onPress={() => navigation.navigate('Food')}>
-            <View style={styles.v1}>
-              <Image source={icons.hospital} style={{height: 24, width: 24}} />
-            </View>
-            <View style={styles.v3}>
-              <Text style={styles.v4}>Hospital</Text>
-            </View>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.mvm}
-            activeOpacity={0.7}
-            onPress={() => navigation.navigate('MoreScreen')}>
-            <View style={styles.v1}>
-              <Image
-                source={require('../../Assest/Images/moree.png')}
-                style={styles.v2}
-              />
-            </View>
-            <View style={styles.v3}>
-              <Text style={styles.v4}>More</Text>
-            </View>
-          </TouchableOpacity>
+        <View style={styles.mview}>
+          {[
+            { label: 'Car', icon: icons.car, navigateTo: 'Cars' },
+            { label: 'Hotel', icon: icons.hotel, navigateTo: 'Hotels' },
+            { label: 'Hospital', icon: icons.hospital, navigateTo: 'Food' },
+            { label: 'More', icon: require('../../Assest/Images/moree.png'), navigateTo: 'MoreScreen1' },
+          ].map((item, index) => (
+            <TouchableOpacity
+              key={index}
+              style={styles.mvm}
+              activeOpacity={0.7}
+              onPress={() => navigation.navigate(item.navigateTo)}>
+              <View style={styles.v1}>
+                <Image source={item.icon} style={{ height: 28, width: 28 }} />
+              </View>
+              <View style={styles.v3}>
+                <Text style={styles.v4}>{item.label}</Text>
+              </View>
+            </TouchableOpacity>
+          ))}
         </View>
         <View style={styles.v6}>
           <View style={styles.v7}>
@@ -148,40 +124,33 @@ const HomeScreen = ({navigation}) => {
             showsHorizontalScrollIndicator={false}
             horizontal
             data={Places}
-            renderItem={({item}) => (
+            renderItem={({ item }) => (
               <UserCard
                 user={item}
-                onPress={() => navigation.navigate('DetailPage', {item})}
+                onPress={() => navigation.navigate('DetailPage', { item })}
               />
             )}
           />
-        </View>
-        <View style={styles.lastview}>
+        </View> 
+      </ScrollView>
+      <View style={styles.lastview}>
           <View style={styles.v21}>
-            <TouchableOpacity activeOpacity={0.8} style={styles.v22}>
-              <Image source={require('../../Assest/Images/Home.png')} />
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress={() => navigation.navigate('SaveScreen')}
-              activeOpacity={0.8}
-              style={styles.v23}>
-              <Image source={icons.save11} style={styles.icon11} />
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress={myCustomShare}
-              activeOpacity={0.5}
-              style={styles.v23}>
-              <Image source={icons.share} style={styles.icon11} />
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress={() => navigation.navigate('BioScreen')}
-              activeOpacity={0.8}
-              style={styles.v23}>
-              <Image source={icons.person} style={styles.icon11} />
-            </TouchableOpacity>
+            {[
+              { icon:  icons.HomeIcon, navigateTo: 'HomeScreen'},
+              { icon: icons.save11, navigateTo: 'SaveScreen' },
+              { icon: icons.share, navigateTo: null, action: myCustomShare },
+              { icon: icons.person, navigateTo: 'BioScreen' },
+            ].map((item, index) => (
+              <TouchableOpacity
+                key={index}
+                onPress={item.action || (() => navigation.navigate(item.navigateTo))}
+                activeOpacity={0.8}
+                style={styles.v23}>
+                <Image source={item.icon} style={styles.icon11} />
+              </TouchableOpacity>
+            ))}
           </View>
         </View>
-      </ScrollView>
     </View>
   );
 };

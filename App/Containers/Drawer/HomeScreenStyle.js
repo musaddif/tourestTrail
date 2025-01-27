@@ -57,6 +57,7 @@ export default StyleSheet.create({
   text2: {fontSize: 24, color: Colors.black, fontWeight: '500'},
   view5: {
     backgroundColor: 'white',
+    marginTop:10,
     borderRadius: 24,
     elevation: 2,
     flexDirection: 'row',
@@ -118,23 +119,22 @@ export default StyleSheet.create({
     borderRadius: 20,
   },
   v101: {height: 310, marginRight: 16},
-  view42: {height: 90, justifyContent: 'center'},
+  view42: {height: 50, justifyContent: 'center'},
   icon11: {
     height: 24,
     width: 24,
   },
   lastview: {
-    height: 140,
+   
+   
 
     alignItems: 'flex-end',
     justifyContent: 'flex-end',
   },
   mview: {
     flexDirection: 'row',
-
     height: 90,
     alignItems: 'flex-end',
-
     justifyContent: 'center',
     width: '100%',
   },
@@ -212,6 +212,11 @@ export default StyleSheet.create({
   },
   v14: {width: '70%'},
   v15: {fontSize: 16, fontWeight: '600', color: Colors.black},
+  saveimagestyle:{
+                height: 24,
+                width: 24,
+                tintColor: Colors.secondary,
+              },
   v16: {
     width: '30%',
     backgroundColor: Colors.offlight,
