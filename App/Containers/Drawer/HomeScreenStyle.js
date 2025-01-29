@@ -57,13 +57,14 @@ export default StyleSheet.create({
   text2: {fontSize: 24, color: Colors.black, fontWeight: '500'},
   view5: {
     backgroundColor: 'white',
-    marginTop:10,
+    marginTop:'2%',
     borderRadius: 24,
     elevation: 2,
     flexDirection: 'row',
     height: 48,
-    marginLeft: 24,
-    marginRight: 24,
+    marginLeft: '2%',
+    marginRight: '2%',
+
   },
   touch2: {
     alignItems: 'center',
@@ -136,6 +137,7 @@ export default StyleSheet.create({
     height: 90,
     alignItems: 'flex-end',
     justifyContent: 'center',
+    marginTop:'5%',
     width: '100%',
   },
   v6: {

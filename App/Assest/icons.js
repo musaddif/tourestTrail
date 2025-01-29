@@ -31,12 +31,16 @@ export const Rescue1122 =require('./Images/ambulance.png');
 export const AboutUs = require('./Images/AboutUs.png');
 export const HomeIcon =require('./Images/HomeIcon.png');
 export const workshop =require('./Images/workshop.png');
+export const Store =require('./Images/store.png');
+export const email=require('./Images/email.png');
 export default {
   telephone,
   time,
   sedan,
+  email,
   electercity,
   foods,
+  Store,
   SecurityG,
   AboutUs,
   workshop,

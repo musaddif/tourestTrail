@@ -1,0 +1,58 @@
+[
+    {
+      "StoreName": "Basit General Store",
+  
+      "location": "M829+VVM, Orakzai Agency, Khyber Pakhtunkhwa, Pakistan",
+      "rating": 4.5,
+      "time": "24 Hours (Open)",
+      "description":"A general store offers everyday essentials like groceries, household items, and personal care products. It provides convenience, personalized service, and supports local communities.",
+      "phone": "03**********",
+      "contory": "Pakistan",
+      "title": " ",
+      "mapUrl":"https://maps.app.goo.gl/qm3h6CoZD83VWojbA",
+      "services": [
+        "1: Retail Sales – Groceries, household items, personal care products, and stationery.",
+        "2: Home Delivery –Doorstep delivery of essential goods.",
+        "3: Credit Facility – Buy now, pay later for regular customers.",
+        "4: Mobile Recharge & Bill Payment – Utility bill payments and mobile top-ups.",
+        "5: Customized Orders – Special product requests or bulk orders."
+      ],
+      "District": "Orakzai",
+      "imageURLs": [
+        "https://images.pexels.com/photos/9866863/pexels-photo-9866863.jpeg?auto=compress&cs=tinysrgb&w=600",
+        "https://images.pexels.com/photos/28826082/pexels-photo-28826082/free-photo-of-charming-stationery-shop-with-sunlit-ceiling.jpeg?auto=compress&cs=tinysrgb&w=600",
+        "https://images.pexels.com/photos/1662350/pexels-photo-1662350.jpeg?auto=compress&cs=tinysrgb&w=600"
+        
+      
+      ]
+    },
+    {
+        "StoreName": "Anwar General Store",
+    
+        "location": "Syed khalil District Orakzai, Khyber Pakhtunkhwa, Pakistan",
+        "rating": 4.8,
+        "time": "6am to 10pm (Open)",
+        "description":"A general store offers everyday essentials like groceries, household items, and personal care products. It provides convenience, personalized service, and supports local communities.",
+        "phone": "03049738780",
+        "contory": "Pakistan",
+        "title": " ",
+        "mapUrl":"https://maps.app.goo.gl/zFYGF9fyr3CYsjRj7",
+        "services": [
+          "1: Retail Sales – Groceries, household items, personal care products, and stationery.",
+          "2: Home Delivery –Doorstep delivery of essential goods.",
+          "3: Credit Facility – Buy now, pay later for regular customers.",
+          "4: Mobile Recharge & Bill Payment – Utility bill payments and mobile top-ups.",
+          "5: Customized Orders – Special product requests or bulk orders."
+        ],
+        "District": "Orakzai",
+        "imageURLs": [
+         "https://media.istockphoto.com/id/1352758440/photo/paper-shopping-food-bag-with-grocery-and-vegetables.jpg?b=1&s=612x612&w=0&k=20&c=EsXEe6-_A6U_CXYGWm8INoFdbUmhvC1mj32lvDXpj_o=",
+         "https://media.istockphoto.com/id/1412353022/photo/empty-aisle-at-a-supermarket.jpg?b=1&s=612x612&w=0&k=20&c=hwh-CGhidEzGKxu_1Jie2YOGXtYjwgKhuCyIME_D72g=",
+         "https://images.pexels.com/photos/28100001/pexels-photo-28100001/free-photo-of-fruit-vegetable-market.jpeg?auto=compress&cs=tinysrgb&w=600"
+        
+          
+        
+        ]
+      }
+
+  ]

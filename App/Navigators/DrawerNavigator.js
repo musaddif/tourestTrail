@@ -31,6 +31,10 @@ import AddRegistrationPetrolPump from '../Containers/Drawer/AddRegistrationPetro
 import MechanicsScreen from '../Containers/Drawer/MechanicsScreen';
 import AddWorkshopScreen from'../Containers/Drawer/AddWorkshopScreen';
 import MechanicsDetailScreen from '../Containers/Drawer/MechanicsDetailScreen';
+import StoreScreen from '../Containers/Drawer/StoreScreen';
+import StoreDetailScreen from '../Containers/Drawer/StoreDetailScreen';
+import AddStoreRigistration from '../Containers/Drawer/AddStoreRigistration';
+import RESCUE1122Screen from '../Containers/Drawer/RESCUE1122Screen';
 
 function HomeStack() {
   return (
@@ -41,11 +45,15 @@ function HomeStack() {
         options={{headerShown: false}}
       />
       <Stack.Screen name='AddRegistration' component={AddRegistrationCar}options={{title: 'Vehicle Registration Form'}}/>
+      <Stack.Screen name='AddStoreRigistrations' component={AddStoreRigistration}options={{title: 'Store Registration Form'}}/>
       <Stack.Screen
         name="DetailPage"
         component={DetailPage}
         options={{headerShown: false}}
       />
+      <Stack.Screen name='RESCUE1122' component={RESCUE1122Screen}  options={{headerShown: false}}/>
+      <Stack.Screen name='StoreScreens'component={StoreScreen} options={{title: 'Stores'}} />
+      <Stack.Screen name='StoreDetailScreens' component={StoreDetailScreen}   options={{headerShown: false}}/>
       <Stack.Screen name='AddRegistrationHotel' component={HotelRegistration} options={{title: 'Hotel Registration Form'}}/>
 
       <Stack.Screen name="Reviews" component={Review} />

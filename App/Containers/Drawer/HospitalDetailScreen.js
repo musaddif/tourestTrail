@@ -137,7 +137,7 @@ const HospitalDetailScreen = ({ navigation, route }) => {
               ))}
           </View>
         </View>
-        <View style={{ marginLeft: '4%', marginRight: '4%' }}>
+        <View style={styles.MainView}>
           <View style={styles.detailsContainer1}>
             <View style={styles.detailHeader2}>
               <Text style={styles.DR3}>Detail</Text>
@@ -208,7 +208,7 @@ const HospitalDetailScreen = ({ navigation, route }) => {
       </ScrollView>
       <TouchableOpacity
         activeOpacity={0.8}
-        onPress={openMap} // Directly call openMap here
+        onPress={openMap} 
       >
         <LinearGradient
           start={{ x: 0.4, y: 0.5 }}

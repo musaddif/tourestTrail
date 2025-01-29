@@ -8,9 +8,9 @@ const items = [
   { name: 'HOTELS', icon: icons.hotel, navigateTo: 'Hotels' },
   { name: 'MECHANICS', icon: icons.mechanic,navigateTo:'MechanicsScreens'},
   { name: 'PETROL PUMPS', icon: icons.PetrolPump, navigateTo: 'PetrolPump' },
-  { name: 'HOSPITAL', icon: icons.hospital, navigateTo: 'Food' },
-  { name: 'RESCUE 1122', icon: icons.Rescue1122 },
-  { name: 'MARKETS', icon: icons.Market },
+  { name: 'HOSPITALS', icon: icons.hospital, navigateTo: 'Food' },
+  { name: 'STORES', icon: icons.Market,navigateTo:'StoreScreens' },
+  { name: 'RESCUE 1122', icon: icons.Rescue1122,navigateTo:'RESCUE1122' },
   { name: 'ABOUT US', icon: icons.AboutUs,navigateTo: 'BioScreen' },
 ];
 

@@ -79,6 +79,7 @@ export default StyleSheet.create({
         marginTop: 15,
        
       },
+      MainView:{ marginLeft: '4%', marginRight: '4%' },
       detailHeader2: {
         width: '70%',
       },

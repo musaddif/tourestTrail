@@ -58,6 +58,14 @@ export default StyleSheet.create({
         borderStyle: "dotted",
         borderWidth: 1,
         margin: 5
+      },
+      imagePickerButton2: {
+        width: "40%",
+        height: 30,
+        borderRadius: 5,
+        borderStyle: "dotted",
+        borderWidth: 1,
+        margin: 5
       }
 
 });

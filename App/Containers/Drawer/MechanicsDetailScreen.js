@@ -172,9 +172,7 @@ const MechanicsDetailScreen = ({ navigation, route }) => {
               </View>
             </View>
           </View>
-          <View style={styles.j9}>
-            <Text style={styles.j10}>{`${workshopName}, ${city}`}</Text>
-          </View>
+          
           <View style={style.j9}>
             <Text style={styles.DR3}>Services</Text>
           </View>

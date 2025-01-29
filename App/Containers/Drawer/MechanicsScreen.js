@@ -14,7 +14,7 @@ import Feather from 'react-native-vector-icons/Feather';
 import styles from './HomeScreenStyle';
 import style from './CarScreenStyle';
 import Places from './Mechanics.json';
-import PetrolPump from '../../Components/Cells/PetrolPumpsCard';
+import MechanicsCard from '../../Components/Cells/MechanicsCard';;
 import icons from '../../Assest/icons';
 import { FloatingAction } from 'react-native-floating-action';
 const PetorlPumpScreen = ({navigation}) => {
@@ -56,7 +56,7 @@ const PetorlPumpScreen = ({navigation}) => {
           showsVerticalScrollIndicator={false}
           data={Places}
           renderItem={({item}) => (
-            <PetrolPump
+            <MechanicsCard
               user={item}
               onPress={() => navigation.navigate('MechanicsDetailScreens', {item})}
             />

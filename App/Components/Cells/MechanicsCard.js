@@ -16,7 +16,7 @@ const MechanicsCard = ({onPress, user}) => {
           <Image source={{uri: image}} style={style.s4} />
         </View>
         <View style={style.s5}>
-          <Text style={style.s6}>{user.petrolPumpName}</Text>
+          <Text style={style.s6}>{user.workshopName}</Text>
           <View style={style.s7}>
             <View style={style.s8}>
               <Image source={icons.location} style={style.loc12} />
