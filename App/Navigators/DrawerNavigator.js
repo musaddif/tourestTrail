@@ -101,7 +101,7 @@ function HomeStack() {
       <Stack.Screen
         name="BioScreen"
         component={BioScreen}
-        options={{title: 'About Us'}}
+        options={{headerShown: false}}
       />
     </Stack.Navigator>
   );

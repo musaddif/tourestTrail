@@ -33,10 +33,18 @@ export const HomeIcon =require('./Images/HomeIcon.png');
 export const workshop =require('./Images/workshop.png');
 export const Store =require('./Images/store.png');
 export const email=require('./Images/email.png');
+export const programming =require('./Images/programming.jpg');
+export const TanzeelSahb =require('./Images/Tanzeel_Sahb.png');
+export const javediqbal =require('./Images/javed_iqbal.png');
+export const Moavia =require('./Images/Moavia.png');
 export default {
   telephone,
   time,
+  javediqbal,
+  Moavia,
+  TanzeelSahb,
   sedan,
+  programming,
   email,
   electercity,
   foods,

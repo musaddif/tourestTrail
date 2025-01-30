@@ -1,66 +1,74 @@
 import React from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  TouchableOpacity,
-  Linking,
-  ScrollView,
-} from 'react-native';
+import { View, Image, Text, StyleSheet, ScrollView } from 'react-native';
+import icons from '../../Assest/icons';
+import Color from '../../Theme/Color';
 
 const AboutUsScreen = () => {
-  const openYouTubeChannel = () => {
-    Linking.openURL('https://youtube.com/@talenttubepak?si=6RGr6Wc9bhqFXJhA');
-  };
-
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      <View style={styles.infoContainer}>
-        <Text style={styles.header}>About Us</Text>
-
-        <Text style={styles.text}>Name: Javed Iqbal</Text>
-        <Text style={styles.text}>Phone Number: 03075373131</Text>
-        <Text style={styles.text}>Email: Javed619iqbal@gmail.com</Text>
-
-        <TouchableOpacity
-          onPress={openYouTubeChannel}
-          style={styles.linkButton}>
-          <Text style={styles.linkText}>Visit My YouTube Channel</Text>
-        </TouchableOpacity>
+    <ScrollView style={styles.container}>
+      {/* Header Image with Overlay Text */}
+      <View style={styles.imageWrapper}>
+        <Image source={icons.programming} style={styles.imageView} />
+        <Text style={[styles.overlayText, { top: '30%' }]}>About Us</Text>
+        <Text style={[styles.overlayText2, { top: '60%' }]}>Meet the Team that makes it happen!</Text>
       </View>
+
+      {/* About Section */}
+      <View style={styles.content}>
+        <Text style={styles.text1}>Who are we?</Text>
+        <Text style={styles.text2}>
+          We are a team of skilled developers specializing in multiple programming languages, dedicated to delivering high-quality software solutions. 
+          As the proud owners of NextGen, our innovative software house, we are committed to developing cutting-edge applications that meet modern industry standards.
+        </Text>
+        <Text style={styles.text2}>
+          With a strong portfolio of successfully launched applications, many of which are already available on the Google Play Store, we continue to push the boundaries of technology, ensuring efficiency, reliability, and excellence in every project we undertake.
+        </Text>
+      </View>
+
+      {/* Team Section */}
+      <View style={styles.TeamView}>
+        <Text style={styles.text1}>Team Members</Text>
+        <View style={styles.ImageContainer}>
+          <Image source={icons.TanzeelSahb} resizeMode="center" style={styles.ImageView2} />
+          <Text style={styles.ImageText1}>SUPERVISOR:</Text>
+          <Text style={styles.ImageText2}>Prof. Tanzeel Ur Rehman</Text>
+        </View>
+      </View>
+
+      {/* Other Members */}
+      <View style={styles.row}>
+        {[
+          { icon: icons.Moavia, title: 'BSCS', name: 'Ameer Moavia' },
+          { icon: icons.javediqbal, title: 'BSCS', name: 'Javed Iqbal' }
+        ].map((member, index) => (
+          <View key={index} style={[styles.ImageContainer, { width: '44%', marginLeft: index === 1 ? '4%' : 0 }]}>
+            <Image source={member.icon} resizeMode="center" style={styles.ImageView2} />
+            <Text style={styles.ImageText1}>{member.title}</Text>
+            <Text style={styles.ImageText2}>{member.name}</Text>
+          </View>
+        ))}
+      </View>
+
+      <View style={{ marginBottom: 10 }} />
     </ScrollView>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flexGrow: 1,
-    justifyContent: 'center',
-    backgroundColor: 'white',
-    padding: 20,
-  },
-  infoContainer: {
-    alignItems: 'center',
-  },
-  header: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 20,
-  },
-  text: {
-    fontSize: 18,
-    marginVertical: 5,
-  },
-  linkButton: {
-    marginTop: 20,
-    padding: 10,
-    backgroundColor: '#0066cc',
-    borderRadius: 5,
-  },
-  linkText: {
-    color: '#ffffff',
-    fontSize: 18,
-  },
+  container: { flex: 1, backgroundColor: 'white' },
+  imageWrapper: { position: 'relative', width: '100%' },
+  imageView: { height: 250, width: '100%', borderBottomLeftRadius: 10, borderBottomRightRadius: 10, opacity: 0.8 },
+  overlayText: { position: 'absolute', left: '20%', transform: [{ translateX: -50 }, { translateY: -10 }], backgroundColor: 'rgba(0, 0, 0, 0.5)', padding: 10, borderRadius: 10, color: Color.white, fontSize: 20, fontWeight: 'bold' },
+  overlayText2: { position: 'absolute', left: '15%', transform: [{ translateX: -50 }, { translateY: -10 }], backgroundColor: 'rgba(226, 211, 211, 0.73)', padding: 10, borderRadius: 10, color: Color.black, fontSize: 18, fontWeight: 'bold', textAlign: 'center' },
+  content: { marginTop: 20, marginHorizontal: '4%' },
+  text1: { fontSize: 18, color: Color.secondary, fontWeight: 'bold' },
+  text2: { fontSize: 14, color: Color.black, fontWeight: '400', marginTop: '2%', textAlign: 'justify' },
+  TeamView: { alignItems: 'center' },
+  ImageContainer: { height: 170, width: '60%', alignItems: 'center', borderRadius: 10, backgroundColor: Color.background1, marginTop: '3%', elevation: 2 },
+  row: { flexDirection: 'row', justifyContent: 'center', marginTop: '3%' },
+  ImageView2: { height: 110 },
+  ImageText1: { fontSize: 16, color: Color.black, fontWeight: '800' },
+  ImageText2: { fontSize: 16, color: Color.black, fontWeight: '600' },
 });
 
 export default AboutUsScreen;
