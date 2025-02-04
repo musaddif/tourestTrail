@@ -1,19 +1,25 @@
 import React from 'react';
-import { View, Image, Text, StyleSheet, ScrollView } from 'react-native';
+import { View, Image, Text, StyleSheet, ScrollView, TouchableOpacity, Linking } from 'react-native';
 import icons from '../../Assest/icons';
 import Color from '../../Theme/Color';
+import style from './HomeScreenStyle';
+
+const socialMediaLinks = {
+  facebook: 'https://www.facebook.com/profile.php?id=100011111220496',
+  youtube: 'https://www.youtube.com/@TalentTubePak',
+  tiktok: 'https://www.tiktok.com/@javediqbal4335?_t=ZS-8tWNQZfQHII&_r=1',
+  whatsapp: 'https://wa.me/03352000832',
+};
 
 const AboutUsScreen = () => {
   return (
     <ScrollView style={styles.container}>
-      {/* Header Image with Overlay Text */}
       <View style={styles.imageWrapper}>
         <Image source={icons.programming} style={styles.imageView} />
         <Text style={[styles.overlayText, { top: '30%' }]}>About Us</Text>
         <Text style={[styles.overlayText2, { top: '60%' }]}>Meet the Team that makes it happen!</Text>
       </View>
 
-      {/* About Section */}
       <View style={styles.content}>
         <Text style={styles.text1}>Who are we?</Text>
         <Text style={styles.text2}>
@@ -25,7 +31,6 @@ const AboutUsScreen = () => {
         </Text>
       </View>
 
-      {/* Team Section */}
       <View style={styles.TeamView}>
         <Text style={styles.text1}>Team Members</Text>
         <View style={styles.ImageContainer}>
@@ -35,10 +40,8 @@ const AboutUsScreen = () => {
         </View>
       </View>
 
-      {/* Other Members */}
       <View style={styles.row}>
-        {[
-          { icon: icons.Moavia, title: 'BSCS', name: 'Ameer Moavia' },
+        {[{ icon: icons.Moavia, title: 'BSCS', name: 'Ameer Moavia' },
           { icon: icons.javediqbal, title: 'BSCS', name: 'Javed Iqbal' }
         ].map((member, index) => (
           <View key={index} style={[styles.ImageContainer, { width: '44%', marginLeft: index === 1 ? '4%' : 0 }]}>
@@ -49,6 +52,30 @@ const AboutUsScreen = () => {
         ))}
       </View>
 
+      <View style={{ marginLeft: '4%', marginRight: '4%', marginTop: '4%' }}>
+        <View>
+          <Text style={styles.text1}>Contact Us</Text>
+        </View>
+        <View style={styles.mview}>
+          {[{ icon: icons.facebook, link: socialMediaLinks.facebook },
+            { icon: icons.whatsapp, link: socialMediaLinks.whatsapp },
+            { icon: icons.youtube, link: socialMediaLinks.youtube },
+            { icon: icons.tiktok, link: socialMediaLinks.tiktok },
+          ].map((item, index) => (
+            <TouchableOpacity
+              key={index}
+              style={styles.mvm}
+              activeOpacity={0.7}
+              onPress={() => Linking.openURL(item.link)}
+            >
+              <View style={style.v1}>
+                <Image source={item.icon} style={styles.SmallImageView} />
+              </View>
+            </TouchableOpacity>
+          ))}
+        </View>
+      </View>
+      
       <View style={{ marginBottom: 10 }} />
     </ScrollView>
   );
@@ -69,6 +96,14 @@ const styles = StyleSheet.create({
   ImageView2: { height: 110 },
   ImageText1: { fontSize: 16, color: Color.black, fontWeight: '800' },
   ImageText2: { fontSize: 16, color: Color.black, fontWeight: '600' },
+  mview: { flexDirection: 'row', height: 90, alignItems: 'center', justifyContent: 'center', width: '100%' },
+  SmallImageView: { height: 28, width: 28 },
+  mvm: {
+    flexDirection: 'column',
+    marginLeft: 30,
+    borderRadius: 20,
+   
+  },
 });
 
 export default AboutUsScreen;

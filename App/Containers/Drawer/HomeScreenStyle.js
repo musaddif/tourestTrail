@@ -66,6 +66,7 @@ export default StyleSheet.create({
     marginRight: '2%',
 
   },
+  
   touch2: {
     alignItems: 'center',
     height: '100%',

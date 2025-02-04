@@ -37,10 +37,19 @@ export const programming =require('./Images/programming.jpg');
 export const TanzeelSahb =require('./Images/Tanzeel_Sahb.png');
 export const javediqbal =require('./Images/javed_iqbal.png');
 export const Moavia =require('./Images/Moavia.png');
+export const facebook = require('./Images/facebook.png');
+export const instagram = require('./Images/instagram.png');
+export const youtube = require('./Images/youtube.png');
+export const tiktok = require('./Images/tiktok.png');
+
 export default {
   telephone,
   time,
+  instagram,
   javediqbal,
+  facebook,
+  tiktok,
+  youtube,
   Moavia,
   TanzeelSahb,
   sedan,
