@@ -8,6 +8,19 @@
     "District": "Orakzai",
     "location": "Sampok Toop ",
     "mapUrl": "https://maps.app.goo.gl/SiyPNfPeWvC4vcKQ9",
+    "Facilities": [
+    "Clean Washrooms",
+    "Parking Area",
+    "Local Food Stalls",
+    "Prayer Area",
+    "Local Guide Available",
+    "Drinking Water",
+    "First Aid",
+    "Rest Area",
+    "Photo Spots",
+    "Security",
+    "Mobile Network"
+  ],
 
     "phoneNumber": "+923339636797",
     "imageURLs": [
@@ -27,6 +40,21 @@
     "review": "3.5",
     "city": "Orakzai",
     "District": "Orakzai",
+    "Facilities": [
+    "Clean Washrooms",
+    "Parking Area",
+   
+    "Prayer Area",
+   
+    "Drinking Water",
+    "First Aid",
+    "Rest Area",
+    "Photo Spots",
+    "Security",
+    "Mobile Network"
+  ],
+
+   
     "location": "Utman khel Toop ",
     "mapUrl":"https://maps.app.goo.gl/kuFQapfw99Q1SAST8",
     "phoneNumber": "+923339636797",
@@ -47,6 +75,19 @@
     "city": "Orakzai",
     "District": "Orakzai",
     "location": "Bezote Toop ",
+     "Facilities": [
+    
+    "Parking Area",
+   
+    "Prayer Area",
+    "Local Guide Available",
+    "Drinking Water",
+    "First Aid",
+    "Rest Area",
+  
+    "Security",
+    "Mobile Network"
+  ],
     "mapUrl":"https://maps.app.goo.gl/7wGJP4X3KNZHUacH9",
     "phoneNumber": "+923339636797",
     "imageURLs": [
@@ -68,6 +109,19 @@
     "city": "Orakzai",
     "District": "Orakzai",
     "location": "Feroz khel Toop ",
+     "Facilities": [
+    
+    "Parking Area",
+    "Clean Washrooms",
+    "Prayer Area",
+    "Local Guide Available",
+    "Drinking Water",
+    "First Aid",
+    "Rest Area",
+  
+    "Security",
+    "Mobile Network"
+  ],
     "mapUrl":"https://maps.app.goo.gl/UKSMLC3JSHajBT448",
  
     "phoneNumber": "+923339636797",
@@ -89,6 +143,19 @@
     "city": "Orakzai",
     "District": "Orakzai",
     "location": "Shekhan Toop ",
+     "Facilities": [
+    
+    "Parking Area",
+  
+    "Prayer Area",
+    "Local Guide Available",
+    "Drinking Water",
+    "First Aid",
+   
+  
+    "Security",
+    "Mobile Network"
+  ],
     "mapUrl":"https://maps.app.goo.gl/wzTN4nyw9GkfCZcm8",
     "phoneNumber": "+923339636797",
     "imageURLs": [
@@ -108,6 +175,19 @@
     "review": "3.5",
     "city": "Orakzai",
     "District": "Orakzai",
+     "Facilities": [
+    
+    "Parking Area",
+    "Clean Washrooms",
+    "Prayer Area",
+    "Local Guide Available",
+    "Drinking Water",
+    "First Aid",
+    "Rest Area",
+  
+    "Security",
+    "Mobile Network"
+  ],
     "location": "Alikhel khel Toop ",
     "mapUrl":"https://maps.app.goo.gl/DNaXvMzGPWo9ssPf8",
     "phoneNumber": "+923339636797",

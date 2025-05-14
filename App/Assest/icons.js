@@ -41,11 +41,12 @@ export const facebook = require('./Images/facebook.png');
 export const instagram = require('./Images/instagram.png');
 export const youtube = require('./Images/youtube.png');
 export const tiktok = require('./Images/tiktok.png');
-
+export const robot = require('./Images/robot.png');
 export default {
   telephone,
   time,
   instagram,
+  robot,
   javediqbal,
   facebook,
   tiktok,

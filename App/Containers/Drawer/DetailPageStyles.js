@@ -97,8 +97,36 @@ const styles = StyleSheet.create({
     padding: 10,
     marginLeft: 24,
     marginRight: 24,
-    height: 120,
+
+  
   },
+    descriptionContainer3: {
+    padding: 10,
+    marginLeft: 24,
+    marginRight: 24,
+  
+  
+  },
+   descriptionContainer2: {
+  
+    padding: 3, 
+    marginLeft: 24, 
+    marginRight: 24, 
+    flexDirection: 'row', 
+    flexWrap: 'wrap' 
+  
+  },
+descriptionContainer2text2:
+  { fontSize: 14, color: 'gray' },
+
+   descriptionContainer2text:
+  {
+            backgroundColor: '#eee',
+            padding: 6,
+            margin: 4,
+            borderRadius: 8,
+            fontSize: 14
+          },
   sectionTitle: {
     fontSize: 16,
     fontWeight: '500',

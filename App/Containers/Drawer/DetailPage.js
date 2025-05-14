@@ -93,6 +93,28 @@ const DetailPage = ({ navigation, route }) => {
         <View style={styles.descriptionContainer}>
           <Text style={styles.sectionContent}>{data.description || 'No description available.'}</Text>
         </View>
+        <View style={styles.descriptionContainer3}><Text style={styles.sectionTitle}>Facilities </Text>
+        </View>
+         {/* <View style={styles.descriptionContainer2}>
+          <Text style={styles.sectionContent}>{data. Facilities|| 'Visit to explore and check the facilities of the popular place'}</Text>
+        </View> */}
+        <View style={styles.descriptionContainer2}>
+  {data.Facilities && data.Facilities.length > 0 ? (
+    data.Facilities.map((item, index) => (
+      <Text 
+        key={index} 
+        style={styles.descriptionContainer2text}
+      >
+        {item}
+      </Text>
+    ))
+  ) : (
+    <Text style={styles.descriptionContainer2text2}>
+      Visit to explore and check the facilities of the popular place
+    </Text>
+  )}
+</View>
+
       </ScrollView>
 
       {/* Explore Button */}
@@ -107,7 +129,7 @@ const DetailPage = ({ navigation, route }) => {
           </LinearGradient>
         </TouchableOpacity>
       )}
-
+      
       <View style={{ marginBottom: 10 }} />
     </View>
   );
