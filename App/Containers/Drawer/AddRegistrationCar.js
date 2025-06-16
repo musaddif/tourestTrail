@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import axios from 'axios';
 import {
   View,
   Text,
@@ -24,15 +25,15 @@ const AddRegistrationCar = ({ navigation }) => {
     vehicleModel: '',
     vehicleNumber: '',
     licenseNumber: '',
-    category:"",
-    company:"",
-    speed:"",
-    seats:"",
-    model:"",
-    startingTime :"",
-    endingTime:"",
-    startingDay :"",
-    endingDay:"",
+    category: "",
+    company: "",
+    speed: "",
+    seats: "",
+    model: "",
+    startingTime: "",
+    endingTime: "",
+    startingDay: "",
+    endingDay: "",
   });
   const [imageUri, setImageUri] = useState()
   const [documentImageUri, setDocumentImageUri] = useState()
@@ -57,6 +58,33 @@ const AddRegistrationCar = ({ navigation }) => {
       Alert.alert('Error', 'Phone number must be 10 digits!');
       return;
     }
+ console.log("controls reach to the api call")
+    
+    const cridential = {
+      DriverName: driverName,
+      email:email,
+      // phone,
+       vehicalName:vehicleName,
+      vehicalModel:vehicleModel,
+      // // vehicleNumber, 
+     licenceNumber:licenseNumber
+
+    }
+    // {DriverName,email,vehicalName,vehicalModel,licenceNumber,}
+    console.log(" cridential:", cridential);
+    axios.post("http://192.168.100.3:3000/api/addcar", cridential)
+      .then(response => {
+        console.log(" Success:", response.data);
+        // navigation.navigate('AppStack');
+      })
+      .catch(error => {
+        console.log("Error:", error.message); // e.g. Network Error
+        // setNameError("invalid cridential")
+        // setPasswordError("invalid cridential")
+
+
+      });
+
 
     Alert.alert('Success', 'Vehicle Registered Successfully!');
     navigation.goBack(); // Navigate back to the previous screen after submission
@@ -111,8 +139,8 @@ const AddRegistrationCar = ({ navigation }) => {
       'Select Image',
       'Choose an option',
       [
-        { text: 'Camera', onPress:handleCamera  },
-        { text: 'Gallery', onPress:  handleGallery },
+        { text: 'Camera', onPress: handleCamera },
+        { text: 'Gallery', onPress: handleGallery },
         { text: 'Cancel', style: 'cancel' },
       ],
       { cancelable: true }
@@ -213,14 +241,14 @@ const AddRegistrationCar = ({ navigation }) => {
         onChangeText={text => handleInputChange('category', text)}
       />
 
-<Text style={styles.label}>Company</Text>
+      <Text style={styles.label}>Company</Text>
       <TextInput
         style={styles.input}
         placeholder="company"
         value={form.company}
         onChangeText={text => handleInputChange('company', text)}
       />
-<Text style={styles.label}>Speed</Text>
+      <Text style={styles.label}>Speed</Text>
       <TextInput
         style={styles.input}
         placeholder="speed"
@@ -228,14 +256,14 @@ const AddRegistrationCar = ({ navigation }) => {
         onChangeText={text => handleInputChange('speed', text)}
       />
 
-<Text style={styles.label}>Model</Text>
+      <Text style={styles.label}>Model</Text>
       <TextInput
         style={styles.input}
         placeholder="model"
         value={form.model}
         onChangeText={text => handleInputChange('model', text)}
       />
-<Text style={styles.label}>Seats</Text>
+      <Text style={styles.label}>Seats</Text>
       <TextInput
         style={styles.input}
         placeholder="seats"
@@ -243,40 +271,40 @@ const AddRegistrationCar = ({ navigation }) => {
         onChangeText={text => handleInputChange('seats', text)}
       />
 
-<Text style={styles.label}>Timing</Text>
-<View  style={{flexDirection:"row",}}>
-      <TextInput
-         style={{...styles.input,width:"46%",marginRight:8}}
-        placeholder="startingTime"
-        value={form.startingTime}
-        onChangeText={text => handleInputChange('startingTime', text)}
-      />
-       <TextInput
-        style={{...styles.input,width:"46%",marginLeft:8}}
-        placeholder="end Time"
-        value={form.endingTime}
-        onChangeText={text => handleInputChange('endingTime', text)}
-      />
-</View>
+      <Text style={styles.label}>Timing</Text>
+      <View style={{ flexDirection: "row", }}>
+        <TextInput
+          style={{ ...styles.input, width: "46%", marginRight: 8 }}
+          placeholder="startingTime"
+          value={form.startingTime}
+          onChangeText={text => handleInputChange('startingTime', text)}
+        />
+        <TextInput
+          style={{ ...styles.input, width: "46%", marginLeft: 8 }}
+          placeholder="end Time"
+          value={form.endingTime}
+          onChangeText={text => handleInputChange('endingTime', text)}
+        />
+      </View>
 
-<Text style={styles.label}>Days for Booking</Text>
-<View  style={{flexDirection:"row",}}>
-      <TextInput
-         style={{...styles.input,width:"46%",marginRight:8}}
-        placeholder="start Day"
-        value={form.startingDay}
-        onChangeText={text => handleInputChange('startingDay', text)}
-      />
-       <TextInput
-        style={{...styles.input,width:"46%",marginLeft:8}}
-        placeholder="end Day"
-        value={form.endDay}
-        onChangeText={text => handleInputChange('endDay', text)}
-      />
-</View>
+      <Text style={styles.label}>Days for Booking</Text>
+      <View style={{ flexDirection: "row", }}>
+        <TextInput
+          style={{ ...styles.input, width: "46%", marginRight: 8 }}
+          placeholder="start Day"
+          value={form.startingDay}
+          onChangeText={text => handleInputChange('startingDay', text)}
+        />
+        <TextInput
+          style={{ ...styles.input, width: "46%", marginLeft: 8 }}
+          placeholder="end Day"
+          value={form.endDay}
+          onChangeText={text => handleInputChange('endDay', text)}
+        />
+      </View>
 
 
-<Text style={{ ...styles.title, fontSize: 20, textAlign: "left" }}>upload Vehicle Documents</Text>
+      <Text style={{ ...styles.title, fontSize: 20, textAlign: "left" }}>upload Vehicle Documents</Text>
       <View style={styles.imagePicker}>
         <TouchableOpacity onPress={handleDocumentImage} style={styles.imagePickerButton}>
           <Text style={{ margin: 2 }}>+ Add image</Text>

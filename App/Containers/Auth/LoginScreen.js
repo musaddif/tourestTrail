@@ -1,4 +1,5 @@
 import React, {useState} from 'react';
+import axios from 'axios';
 import {
   Text,
   View,
@@ -41,7 +42,24 @@ const LoginScreen = ({navigation}) => {
     }
 
     if (valid) {
-      navigation.navigate('AppStack');
+      // navigation.navigate('AppStack');
+      const cridential = {
+        name:name,
+        password:password
+      }
+        // console.log(" cridential:", cridential);
+        axios.post("http://192.168.100.3:3000/api/login", cridential)
+.then(response => {
+  // console.log(" Success:", response.data);
+    navigation.navigate('AppStack');
+})
+.catch(error => {
+  console.log("Error:", error.message); // e.g. Network Error
+  setNameError("invalid cridential")
+    setPasswordError("invalid cridential")
+
+
+});
     }
   };
 

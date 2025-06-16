@@ -13,8 +13,10 @@ import Feather from 'react-native-vector-icons/Feather';
 import LinearGradient from 'react-native-linear-gradient';
 import Color from '../../Theme/Color';
 import icons from '../../Assest/icons';
+// import LoginScreen from "../Auth/LoginScreen"
+import axios from 'axios';
 
-const SignUpScreen = () => {
+const SignUpScreen = ({navigation}) => {
   const [name, setName] = useState('');
   const [password, setPassword] = useState('');
   const [email, setEmail] = useState('');
@@ -60,7 +62,24 @@ const SignUpScreen = () => {
     }
 
     if (valid) {
-      navigation.navigate('AppStack');
+      // navigation.navigate('AppStack');
+    const formData={
+      name:name,
+      password:password,
+      email:email,
+      phone:phone
+    }
+// console.log(formData)
+    axios.post("http://192.168.100.3:3000/api/insert", formData)
+.then(response => {
+  // console.log(" Success:", response.data);
+    navigation.navigate('AppStack');
+
+})
+.catch(error => {
+  console.log("❌ Error:", error.message); // e.g. Network Error
+});
+
     }
   };
 
