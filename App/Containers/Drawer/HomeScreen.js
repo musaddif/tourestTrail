@@ -89,10 +89,11 @@ const HomeScreen = ({ navigation }) => {
             </TouchableOpacity>
           </View>
         </View>
+       
 
         {/* Navigation buttons */}
         <View style={styles.mview}>
-          {[ 
+          {[
             { label: 'Car', icon: icons.car, navigateTo: 'Cars' },
             { label: 'Hotel', icon: icons.hotel, navigateTo: 'Hotels' },
             { label: 'Hospital', icon: icons.hospital, navigateTo: 'Food' },
@@ -136,23 +137,23 @@ const HomeScreen = ({ navigation }) => {
               />
             )}
           />
-        </View> 
+        </View>
 
       </ScrollView>
 
       {/* FAB Button */}
       <TouchableOpacity
         style={fabStyles.fab}
-       onPress={() => Linking.openURL('https://chat.openai.com/')}
-        >
-      
+        onPress={() => Linking.openURL('https://chat.openai.com/')}
+      >
+
         <Image source={icons.robot} style={{ height: 30, width: 30 }} />
       </TouchableOpacity>
 
       {/* Footer navigation */}
       <View style={styles.lastview}>
         <View style={styles.v21}>
-          {[ 
+          {[
             { icon: icons.HomeIcon, navigateTo: 'HomeScreen' },
             { icon: icons.save11, navigateTo: 'SaveScreen' },
             { icon: icons.share, navigateTo: null, action: myCustomShare },

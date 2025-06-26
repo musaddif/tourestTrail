@@ -9,6 +9,8 @@ export default StyleSheet.create({
     alignItems: 'center',
     marginTop: 55,
   },
+  logo:{height:180, justifyContent:'flex-end',alignItems:'center'},
+  logoimage:{ height: 150, width: '100%' },
   loginStyle: {
     fontSize: 28,
     color: 'black',
@@ -16,8 +18,8 @@ export default StyleSheet.create({
     fontFamily: 'Poppins-ExtraLight',
   },
   s12: {height: 24, width: 24},
-  loginView: {marginTop: 42},
-  mainView: {marginLeft: '4%', marginRight: '4%', width: '91%', marginTop: 20},
+  loginView: {marginTop: 12},
+  mainView: {marginLeft: '4%', marginRight: '4%', width: '91%'},
   inputStyle: {
     //fontFamily: 'Radley-Regular',
 
@@ -33,6 +35,7 @@ export default StyleSheet.create({
     left: '50%',
     borderBottomLeftRadius: 500,
   },
+  signuppage:{ marginLeft: '4%', marginRight: '4%', marginTop: 12 },
   c2: {
     height: 150,
     backgroundColor: '#5399DA',

@@ -3,7 +3,7 @@ import {View, Text} from 'react-native';
 
 const SaveScreen = () => {
   return (
-    <View style={{flex: 1}}>
+    <View style={{flex: 1,backgroundColor:'white'}}>
       <Text>Under Working</Text>
     </View>
   );

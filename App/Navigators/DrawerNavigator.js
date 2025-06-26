@@ -92,7 +92,7 @@ function HomeStack() {
         options={{title:'More'}}
       />
       <Stack.Screen name="PetrolPumpDetailScree" component={PetrolPumpDetailScreen} options={{headerShown: false}}/>
-      <Stack.Screen name="SaveScreen" component={SaveScreen} />
+      <Stack.Screen name="SaveScreen" component={SaveScreen}  options={{title: 'favorite'}}/>
       <Stack.Screen
         name="SeeMore"
         component={SeeMoreScreen}
@@ -110,7 +110,7 @@ function HomeStack() {
 function DrawerStack() {
   return (
     <Drawer.Navigator
-      initialRouteName="HomeScreen1"
+      initialRouteName="HomeScreen"
       drawerContent={props => (
         <View
         // style={Style.drawer}

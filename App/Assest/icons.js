@@ -42,9 +42,11 @@ export const instagram = require('./Images/instagram.png');
 export const youtube = require('./Images/youtube.png');
 export const tiktok = require('./Images/tiktok.png');
 export const robot = require('./Images/robot.png');
+export const Tourists =require ('./Images/Tourists.jpeg');
 export default {
   telephone,
   time,
+  Tourists,
   instagram,
   robot,
   javediqbal,

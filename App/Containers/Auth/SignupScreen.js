@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -16,7 +16,7 @@ import icons from '../../Assest/icons';
 // import LoginScreen from "../Auth/LoginScreen"
 import axios from 'axios';
 
-const SignUpScreen = ({navigation}) => {
+const SignUpScreen = ({ navigation }) => {
   const [name, setName] = useState('');
   const [password, setPassword] = useState('');
   const [email, setEmail] = useState('');
@@ -63,22 +63,22 @@ const SignUpScreen = ({navigation}) => {
 
     if (valid) {
       // navigation.navigate('AppStack');
-    const formData={
-      name:name,
-      password:password,
-      email:email,
-      phone:phone
-    }
-// console.log(formData)
-    axios.post("http://192.168.100.3:3000/api/insert", formData)
-.then(response => {
-  // console.log(" Success:", response.data);
-    navigation.navigate('AppStack');
+      const formData = {
+        name: name,
+        password: password,
+        email: email,
+        phone: phone
+      }
+      // console.log(formData)
+      axios.post("http://192.168.100.3:3000/api/insert", formData)
+        .then(response => {
+          // console.log(" Success:", response.data);
+          navigation.navigate('AppStack');
 
-})
-.catch(error => {
-  console.log("❌ Error:", error.message); // e.g. Network Error
-});
+        })
+        .catch(error => {
+          console.log("❌ Error:", error.message); // e.g. Network Error
+        });
 
     }
   };
@@ -88,19 +88,20 @@ const SignUpScreen = ({navigation}) => {
   };
 
   return (
-    <View style={{flex: 1, backgroundColor: Color.white, width: '100%'}}>
+    <View style={{ flex: 1, backgroundColor: Color.white, width: '100%' }}>
       <ScrollView>
-        <View style={style.c1}>
-          <View style={style.c2}></View>
+      
+        <View style={style.logo}>
+          <Image source={icons.Tourists} style={style.logoimage} />
         </View>
-        <View style={{marginLeft: '4%', marginRight: '4%', marginTop: 42}}>
+        <View style={style.signuppage}>
           <View style={style.loginView}>
             <Text style={style.loginStyle}>Sign Up</Text>
           </View>
-          <View style={{marginTop: 24}}></View>
+          <View style={{ marginTop: 24 }}></View>
           <View style={style.inputContainer}>
             <View style={style.iconStyle}>
-              <Image source={icons.user} style={{height: 24, width: 24}} />
+              <Image source={icons.user} style={{ height: 24, width: 24 }} />
             </View>
             <TextInput
               style={style.inputStyle}
@@ -109,10 +110,10 @@ const SignUpScreen = ({navigation}) => {
               onChangeText={text => setName(text)}
             />
           </View>
-          <Text style={[style.errorText, {color: 'red'}]}>{nameError}</Text>
+          <Text style={[style.errorText, { color: 'red' }]}>{nameError}</Text>
           <View style={style.inputContainer}>
             <View style={style.iconStyle}>
-              <Image source={icons.lock} style={{height: 24, width: 24}} />
+              <Image source={icons.lock} style={{ height: 24, width: 24 }} />
             </View>
 
             <TextInput
@@ -127,15 +128,15 @@ const SignUpScreen = ({navigation}) => {
                 <Feather
                   name={showPassword ? 'eye-off' : 'eye'}
                   size={24}
-                  // color={showPassword ? Color.primary : Color.button}
+                // color={showPassword ? Color.primary : Color.button}
                 />
               </View>
             </TouchableOpacity>
           </View>
-          <Text style={[style.errorText, {color: 'red'}]}>{passwordError}</Text>
+          <Text style={[style.errorText, { color: 'red' }]}>{passwordError}</Text>
           <View style={style.inputContainer}>
             <View style={style.iconStyle}>
-              <Image source={icons.mailinbox} style={{height: 24, width: 24}} />
+              <Image source={icons.mailinbox} style={{ height: 24, width: 24 }} />
             </View>
             <TextInput
               style={style.inputStyle}
@@ -144,10 +145,10 @@ const SignUpScreen = ({navigation}) => {
               onChangeText={text => setEmail(text)}
             />
           </View>
-          <Text style={[style.errorText, {color: 'red'}]}>{emailError}</Text>
+          <Text style={[style.errorText, { color: 'red' }]}>{emailError}</Text>
           <View style={style.inputContainer}>
             <View style={style.iconStyle}>
-              <Image source={icons.telephone} style={{height: 24, width: 24}} />
+              <Image source={icons.telephone} style={{ height: 24, width: 24 }} />
             </View>
             <TextInput
               style={style.inputStyle}
@@ -156,12 +157,12 @@ const SignUpScreen = ({navigation}) => {
               onChangeText={text => setPhone(text)}
             />
           </View>
-          <Text style={[style.errorText, {color: 'red'}]}>{phoneError}</Text>
+          <Text style={[style.errorText, { color: 'red' }]}>{phoneError}</Text>
 
           <TouchableOpacity onPress={handleLogin} activeOpacity={0.8}>
             <LinearGradient
-              start={{x: 0.4, y: 0.5}}
-              end={{x: 0.7, y: 0}}
+              start={{ x: 0.4, y: 0.5 }}
+              end={{ x: 0.7, y: 0 }}
               colors={['#53A9DA', '#71C6D9']}
               style={style.linearGradient}>
               <Text style={style.w3}>Continue</Text>
