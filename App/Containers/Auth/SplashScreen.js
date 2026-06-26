@@ -2,16 +2,44 @@
 
 import React, {useEffect} from 'react';
 import {View, Text, Image, StyleSheet} from 'react-native';
+import {useDispatch} from 'react-redux';
+import {restoreSession} from '../../../RTK/authThunk/authThunk';
 import Color from '../../Theme/Color';
 
 const SplashScreen = ({navigation}) => {
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      navigation.replace('AuthStack');
-    }, 2000); // 2000 milliseconds (2 seconds)
+  const dispatch = useDispatch();
 
-    return () => clearTimeout(timer); // Clear the timer on component unmount
-  }, [navigation]);
+  useEffect(() => {
+    const startTime = Date.now();
+
+    const checkSession = async () => {
+      let isAuth = false;
+      try {
+        const resultAction = await dispatch(restoreSession());
+        if (
+          restoreSession.fulfilled.match(resultAction) &&
+          resultAction.payload?.session
+        ) {
+          isAuth = true;
+        }
+      } catch (error) {
+        isAuth = false;
+      }
+
+      const elapsedTime = Date.now() - startTime;
+      const remainingTime = Math.max(0, 2000 - elapsedTime);
+
+      setTimeout(() => {
+        if (isAuth) {
+          navigation.replace('AppStack');
+        } else {
+          navigation.replace('AuthStack');
+        }
+      }, remainingTime);
+    };
+
+    checkSession();
+  }, [dispatch, navigation]);
 
   return (
     <View style={styles.container}>

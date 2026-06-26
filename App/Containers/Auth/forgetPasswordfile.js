@@ -26,13 +26,14 @@ const ForgetPasswordfile = () => {
             borderBottomLeftRadius: 100,
             borderTopLeftRadius: 100,
             marginTop: 70,
-          }}></View>
+          }}
+        />
       </View>
       <View style={{marginLeft: '4%', marginRight: '4%', marginTop: 42}}>
         <View style={style.loginView}>
           <Text style={style.loginStyle}>Forget password</Text>
         </View>
-        <View style={{marginTop: 24}}></View>
+        <View style={{marginTop: 24}} />
 
         <View style={style.inputContainer}>
           <View style={style.iconStyle}>

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useSelector } from 'react-redux';
 import {
   TouchableOpacity,
   Text,
@@ -24,6 +25,9 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 const windowHeight = Dimensions.get('window').height;
 
 const HomeScreen = ({ navigation }) => {
+  const { profile, user_auth } = useSelector((state) => state.auth);
+  const displayName = profile?.full_name || user_auth?.email || 'User';
+
   const [name, setName] = useState('');
 
   // Show alert with name
@@ -63,7 +67,7 @@ const HomeScreen = ({ navigation }) => {
             />
           </TouchableOpacity>
           <View style={styles.view}>
-            <Text style={styles.textView1}>Hi, Javed Iqbal</Text>
+            <Text style={styles.textView1}>Hi, {displayName}</Text>
           </View>
         </View>
 

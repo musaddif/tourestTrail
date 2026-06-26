@@ -1,5 +1,4 @@
-import React, { useState } from 'react';
-import axios from 'axios';
+import React, {useState} from 'react';
 import {
   Text,
   View,
@@ -8,29 +7,38 @@ import {
   TouchableOpacity,
   Alert,
   ScrollView,
+  ActivityIndicator,
 } from 'react-native';
+import {useDispatch, useSelector} from 'react-redux';
+import {loginUser} from '../../../RTK/authThunk/authThunk';
 import style from './LoginScreenStyle';
 import Feather from 'react-native-vector-icons/Feather';
 import LinearGradient from 'react-native-linear-gradient';
 import Color from '../../Theme/Color';
 import icons from '../../Assest/icons';
 
-const LoginScreen = ({ navigation }) => {
-  const [name, setName] = useState('');
+const LoginScreen = ({navigation}) => {
+  const dispatch = useDispatch();
+  const {loading} = useSelector(state => state.auth);
+
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [nameError, setNameError] = useState('');
+  const [emailError, setEmailError] = useState('');
   const [passwordError, setPasswordError] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
   const handleLogin = () => {
     let valid = true;
 
-    // Validate name
-    if (!name.trim()) {
-      setNameError('Name is required');
+    // Validate email
+    if (!email.trim()) {
+      setEmailError('Email is required');
+      valid = false;
+    } else if (!/\S+@\S+\.\S+/.test(email)) {
+      setEmailError('Invalid email format');
       valid = false;
     } else {
-      setNameError('');
+      setEmailError('');
     }
 
     // Validate password
@@ -42,23 +50,16 @@ const LoginScreen = ({ navigation }) => {
     }
 
     if (valid) {
-      // navigation.navigate('AppStack');
-      const cridential = {
-        name: name,
-        password: password
-      }
-      // console.log(" cridential:", cridential);
-      axios.post("http://192.168.100.3:3000/api/login", cridential)
-        .then(response => {
-          // console.log(" Success:", response.data);
-          navigation.navigate('AppStack');
+      dispatch(loginUser({email: email.trim().toLowerCase(), password}))
+        .unwrap()
+        .then(() => {
+          navigation.reset({
+            index: 0,
+            routes: [{name: 'AppStack'}],
+          });
         })
         .catch(error => {
-          console.log("Error:", error.message); // e.g. Network Error
-          setNameError("invalid cridential")
-          setPasswordError("invalid cridential")
-
-
+          Alert.alert('Login Error', error);
         });
     }
   };
@@ -77,22 +78,24 @@ const LoginScreen = ({ navigation }) => {
           <View style={style.loginView}>
             <Text style={style.loginStyle}>Log In</Text>
           </View>
-          <View style={{ marginTop: 24 }}></View>
+          <View style={{marginTop: 24}} />
           <View style={style.inputContainer}>
             <View style={style.iconStyle}>
-              <Image source={icons.user} style={style.s12} />
+              <Image source={icons.mailinbox} style={{height: 24, width: 24}} />
             </View>
             <TextInput
               style={style.inputStyle}
-              placeholder="Username"
-              value={name}
-              onChangeText={text => setName(text)}
+              placeholder="Email"
+              value={email}
+              autoCapitalize="none"
+              keyboardType="email-address"
+              onChangeText={text => setEmail(text)}
             />
           </View>
-          <Text style={[style.errorText, { color: 'red' }]}>{nameError}</Text>
+          <Text style={[style.errorText, {color: 'red'}]}>{emailError}</Text>
           <View style={style.inputContainer}>
             <View style={style.iconStyle}>
-              <Image source={icons.lock} style={{ height: 26, width: 26 }} />
+              <Image source={icons.lock} style={{height: 26, width: 26}} />
             </View>
             <TextInput
               style={style.inputStyle}
@@ -103,33 +106,36 @@ const LoginScreen = ({ navigation }) => {
             />
             <TouchableOpacity onPress={toggleShowPassword}>
               <View style={style.iconStyle2}>
-                <Feather
-                  name={showPassword ? 'eye-off' : 'eye'}
-                  size={24}
-                // color={showPassword ? Color.primary : Color.button}
-                />
+                <Feather name={showPassword ? 'eye-off' : 'eye'} size={24} />
               </View>
             </TouchableOpacity>
           </View>
-          <Text style={[style.errorText, { color: 'red' }]}>{passwordError}</Text>
-          <View style={{ width: '100%', flexDirection: 'row' }}>
-            <View style={{ width: '50%' }}>{/* <Text>T&C</Text> */}</View>
+          <Text style={[style.errorText, {color: 'red'}]}>{passwordError}</Text>
+          <View style={{width: '100%', flexDirection: 'row'}}>
+            <View style={{width: '50%'}}>{/* <Text>T&C</Text> */}</View>
             <TouchableOpacity
-              style={{ width: '50%', alignItems: 'flex-end' }}
+              style={{width: '50%', alignItems: 'flex-end'}}
               onPress={() => navigation.navigate('ForgetPasswordfile')}>
               <Text
-                style={{ fontSize: 14, fontWeight: '400', color: Color.black }}>
+                style={{fontSize: 14, fontWeight: '400', color: Color.black}}>
                 Forget Password
               </Text>
             </TouchableOpacity>
           </View>
-          <TouchableOpacity onPress={handleLogin} activeOpacity={0.8}>
+          <TouchableOpacity
+            onPress={handleLogin}
+            activeOpacity={0.8}
+            disabled={loading}>
             <LinearGradient
-              start={{ x: 0.4, y: 0.5 }}
-              end={{ x: 0.7, y: 0 }}
+              start={{x: 0.4, y: 0.5}}
+              end={{x: 0.7, y: 0}}
               colors={['#53A9DA', '#71C6D9']}
               style={style.linearGradient123}>
-              <Text style={style.w3}>Log In</Text>
+              {loading ? (
+                <ActivityIndicator color={Color.white} />
+              ) : (
+                <Text style={style.w3}>Log In</Text>
+              )}
             </LinearGradient>
           </TouchableOpacity>
           <View style={style.w33}>
@@ -145,7 +151,9 @@ const LoginScreen = ({ navigation }) => {
                 style={style.w5}
               />
             </TouchableOpacity>
-            <TouchableOpacity style={style.w6} onPress={() => navigation.navigate('AppStack')}>
+            <TouchableOpacity
+              style={style.w6}
+              onPress={() => navigation.navigate('AppStack')}>
               <Image
                 source={require('../../Assest/Images/twiter.png')}
                 style={style.w5}
@@ -163,7 +171,7 @@ const LoginScreen = ({ navigation }) => {
               <Text style={style.w8}>Don’t Have An Account</Text>
             </View>
             <TouchableOpacity
-              style={{ marginLeft: 4 }}
+              style={{marginLeft: 4}}
               onPress={() => navigation.navigate('SignupScreen')}>
               <Text style={style.w9}>Sign In</Text>
             </TouchableOpacity>

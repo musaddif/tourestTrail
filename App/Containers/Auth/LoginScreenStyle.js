@@ -9,8 +9,8 @@ export default StyleSheet.create({
     alignItems: 'center',
     marginTop: 55,
   },
-  logo:{height:180, justifyContent:'flex-end',alignItems:'center'},
-  logoimage:{ height: 150, width: '100%' },
+  logo: {height: 180, justifyContent: 'flex-end', alignItems: 'center'},
+  logoimage: {height: 150, width: '100%'},
   loginStyle: {
     fontSize: 28,
     color: 'black',
@@ -35,7 +35,7 @@ export default StyleSheet.create({
     left: '50%',
     borderBottomLeftRadius: 500,
   },
-  signuppage:{ marginLeft: '4%', marginRight: '4%', marginTop: 12 },
+  signuppage: {marginLeft: '4%', marginRight: '4%', marginTop: 12},
   c2: {
     height: 150,
     backgroundColor: '#5399DA',
@@ -107,7 +107,7 @@ export default StyleSheet.create({
   },
   w2: {alignItems: 'center', marginTop: 30},
   w3: {fontSize: 16, color: 'white', fontWeight: '500'},
-  w33: {alignItems: 'center', marginTop: 24,width:'100%'},
+  w33: {alignItems: 'center', marginTop: 24, width: '100%'},
   w22: {
     fontFamily: 'Poppins',
     fontSize: 14,
@@ -129,7 +129,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    height:180,
+    height: 180,
   },
   w8: {fontSize: 16, color: 'black', fontWeight: '500'},
   w9: {color: '#4361EE', fontSize: 16, fontWeight: '500'},
