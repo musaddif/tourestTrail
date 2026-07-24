@@ -176,14 +176,14 @@ const AddRegistrationPetrolPump = ({ navigation }) => {
           keyboardType="numeric"
           onChangeText={text => handleInputChange('phone', text)}
         />
-
+{/* 
         <Text style={styles.label}>Registration Number</Text>
         <TextInput
           style={styles.input}
           placeholder="Enter Registration Number"
           value={form.registrationNumber}
           onChangeText={text => handleInputChange('registrationNumber', text)}
-        />
+        /> 
 
         <Text style={styles.label}>City</Text>
         <TextInput
@@ -191,7 +191,7 @@ const AddRegistrationPetrolPump = ({ navigation }) => {
           placeholder="Enter City"
           value={form.city}
           onChangeText={text => handleInputChange('city', text)}
-        />
+        />*/}
 
         <Text style={styles.label}>Address</Text>
         <TextInput
@@ -201,15 +201,15 @@ const AddRegistrationPetrolPump = ({ navigation }) => {
           onChangeText={text => handleInputChange('address', text)}
         />
 
-        <Text style={styles.label}>Services</Text>
+        {/* <Text style={styles.label}>Services</Text>
         <TextInput
           style={styles.input}
           placeholder="Enter Services (e.g., Petrol, Diesel)"
           value={form.services}
           onChangeText={text => handleInputChange('services', text)}
-        />
+        /> */}
 
-        <Text style={styles.label}>Timing</Text>
+        {/* <Text style={styles.label}>Timing</Text>
         <View style={{ flexDirection: 'row' }}>
           <TextInput
             style={{ ...styles.input, width: '46%', marginRight: 8 }}
@@ -223,7 +223,7 @@ const AddRegistrationPetrolPump = ({ navigation }) => {
             value={form.endingTime}
             onChangeText={text => handleInputChange('endingTime', text)}
           />
-        </View>
+        </View> */}
 
         <Text style={styles.label}>Description</Text>
         <TextInput
@@ -249,7 +249,7 @@ const AddRegistrationPetrolPump = ({ navigation }) => {
           {imageUri && <Image source={{ uri: imageUri }} style={styles.image} />}
         </View>
 
-        <Text style={styles.title}>Upload Documents</Text>
+        {/* <Text style={styles.title}>Upload Documents</Text>
         <View style={styles.imagePicker}>
           <TouchableOpacity onPress={handleDocumentImage} style={styles.imagePickerButton}>
             <Text style={{ margin: 2 }}>+ Add Document</Text>
@@ -257,7 +257,7 @@ const AddRegistrationPetrolPump = ({ navigation }) => {
           {documentImageUri && (
             <Image source={{ uri: documentImageUri }} style={styles.image} />
           )}
-        </View>
+        </View> */}
       </ScrollView>
 
       <TouchableOpacity activeOpacity={0.8} onPress={handleSubmit}>

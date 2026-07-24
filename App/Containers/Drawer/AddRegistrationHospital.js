@@ -155,21 +155,21 @@ const AddRegistrationHospital = ({ navigation }) => {
           onChangeText={text => handleInputChange('phone', text)}
         />
 
-        <Text style={styles.label}>Registration Number</Text>
+        {/* <Text style={styles.label}>Registration Number</Text>
         <TextInput
           style={styles.input}
           placeholder="Enter Hospital Registration Number"
           value={form.registrationNumber}
           onChangeText={text => handleInputChange('registrationNumber', text)}
-        />
+        /> */}
 
-        <Text style={styles.label}>City</Text>
+        {/* <Text style={styles.label}>City</Text>
         <TextInput
           style={styles.input}
           placeholder="Enter City"
           value={form.city}
           onChangeText={text => handleInputChange('city', text)}
-        />
+        /> */}
 
         <Text style={styles.label}>Address</Text>
         <TextInput
@@ -186,7 +186,7 @@ const AddRegistrationHospital = ({ navigation }) => {
           value={form.specialties}
           onChangeText={text => handleInputChange('specialties', text)}
         />
-        <Text style={styles.label}>Timing</Text>
+        {/* <Text style={styles.label}>Timing</Text>
         <View  style={{flexDirection:"row",}}>
               <TextInput
                  style={{...styles.input,width:"46%",marginRight:8}}
@@ -200,7 +200,7 @@ const AddRegistrationHospital = ({ navigation }) => {
                 value={form.endingTime}
                 onChangeText={text => handleInputChange('endingTime', text)}
               />
-        </View>
+        </View> */}
 
         <Text style={styles.label}>Description</Text>
         <TextInput
@@ -218,7 +218,7 @@ const AddRegistrationHospital = ({ navigation }) => {
           onChangeText={text => handleInputChange('mapUrl', text)}
         />
 
-        <Text style={styles.title}>Upload Hospital Documents</Text>
+        {/* <Text style={styles.title}>Upload Hospital Documents</Text>
         <View style={styles.imagePicker}>
           <TouchableOpacity onPress={handleDocumentImage} style={styles.imagePickerButton}>
             <Text style={{ margin: 2 }}>+ Add Image</Text>
@@ -226,7 +226,7 @@ const AddRegistrationHospital = ({ navigation }) => {
           {documentImageUri && (
             <Image source={{ uri: documentImageUri }} style={styles.image} />
           )}
-        </View>
+        </View> */}
 
         <Text style={styles.title}>Upload Hospital Images</Text>
         <View style={styles.imagePicker}>

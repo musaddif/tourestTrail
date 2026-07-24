@@ -120,21 +120,21 @@ const AddStoreRegistration = ({ navigation }) => {
           onChangeText={text => handleInputChange('phone', text)}
         />
 
-        <Text style={styles.label}>Registration Number</Text>
+        {/* <Text style={styles.label}>Registration Number</Text>
         <TextInput
           style={styles.input}
           placeholder="Enter Registration Number"
           value={form.registrationNumber}
           onChangeText={text => handleInputChange('registrationNumber', text)}
-        />
+        /> */}
 
-        <Text style={styles.label}>City</Text>
+        {/* <Text style={styles.label}>City</Text>
         <TextInput
           style={styles.input}
           placeholder="Enter City"
           value={form.city}
           onChangeText={text => handleInputChange('city', text)}
-        />
+        /> */}
 
         <Text style={styles.label}>Address</Text>
         <TextInput
@@ -144,13 +144,13 @@ const AddStoreRegistration = ({ navigation }) => {
           onChangeText={text => handleInputChange('address', text)}
         />
 
-        <Text style={styles.label}>Services</Text>
+        {/* <Text style={styles.label}>Services</Text>
         <TextInput
           style={styles.input}
           placeholder="Enter Services"
           value={form.services}
           onChangeText={text => handleInputChange('services', text)}
-        />
+        /> */}
 
         <Text style={styles.label}>Operating Hours</Text>
         <View style={{ flexDirection: 'row' }}>
@@ -191,13 +191,13 @@ const AddStoreRegistration = ({ navigation }) => {
           {imageUri && <Image source={{ uri: imageUri }} style={styles.image} />}
         </View>
 
-        <Text style={styles.label}>Upload Registration Documents</Text>
+        {/* <Text style={styles.label}>Upload Registration Documents</Text>
         <View style={styles.imagePicker}>
           <TouchableOpacity onPress={handleDocumentImage} style={styles.imagePickerButton2}>
             <Text style={{ margin: 2 }}>+ Add Document</Text>
           </TouchableOpacity>
           {documentImageUri && <Image source={{ uri: documentImageUri }} style={styles.image} />}
-        </View>
+        </View> */}
       </ScrollView>
 
       <TouchableOpacity activeOpacity={0.8} onPress={handleSubmit}>

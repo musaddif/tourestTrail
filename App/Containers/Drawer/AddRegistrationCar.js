@@ -198,29 +198,29 @@ const AddRegistrationCar = ({ navigation }) => {
         onChangeText={text => handleInputChange('vehicleName', text)}
       />
 
-      <Text style={styles.label}>Vehicle Model</Text>
+      {/* <Text style={styles.label}>Vehicle Model</Text>
       <TextInput
         style={styles.input}
         placeholder="Enter Vehicle Model"
         value={form.vehicleModel}
         onChangeText={text => handleInputChange('vehicleModel', text)}
-      />
+      /> */}
 
-      <Text style={styles.label}>Vehicle Number</Text>
+      {/* <Text style={styles.label}>Vehicle Number</Text>
       <TextInput
         style={styles.input}
         placeholder="Enter Vehicle Number"
         value={form.vehicleNumber}
         onChangeText={text => handleInputChange('vehicleNumber', text)}
-      />
+      /> */}
 
-      <Text style={styles.label}>License Number</Text>
+      {/* <Text style={styles.label}>License Number</Text>
       <TextInput
         style={styles.input}
         placeholder="Enter License Number"
         value={form.licenseNumber}
         onChangeText={text => handleInputChange('licenseNumber', text)}
-      />
+      /> */}
 
       <Text style={{ ...styles.title, fontSize: 20, textAlign: "left" }}>upload Vehicle Image</Text>
       <View style={styles.imagePicker}>
@@ -233,7 +233,7 @@ const AddRegistrationCar = ({ navigation }) => {
         )}
       </View>
 
-      <Text style={styles.label}>Category</Text>
+      {/* <Text style={styles.label}>Category</Text>
       <TextInput
         style={styles.input}
         placeholder="Category"
@@ -254,15 +254,15 @@ const AddRegistrationCar = ({ navigation }) => {
         placeholder="speed"
         value={form.speed}
         onChangeText={text => handleInputChange('speed', text)}
-      />
+      /> */}
 
-      <Text style={styles.label}>Model</Text>
+      {/* <Text style={styles.label}>Model</Text>
       <TextInput
         style={styles.input}
         placeholder="model"
         value={form.model}
         onChangeText={text => handleInputChange('model', text)}
-      />
+      /> */}
       <Text style={styles.label}>Seats</Text>
       <TextInput
         style={styles.input}
@@ -287,7 +287,7 @@ const AddRegistrationCar = ({ navigation }) => {
         />
       </View>
 
-      <Text style={styles.label}>Days for Booking</Text>
+      {/* <Text style={styles.label}>Days for Booking</Text>
       <View style={{ flexDirection: "row", }}>
         <TextInput
           style={{ ...styles.input, width: "46%", marginRight: 8 }}
@@ -301,10 +301,10 @@ const AddRegistrationCar = ({ navigation }) => {
           value={form.endDay}
           onChangeText={text => handleInputChange('endDay', text)}
         />
-      </View>
+      </View> */}
 
 
-      <Text style={{ ...styles.title, fontSize: 20, textAlign: "left" }}>upload Vehicle Documents</Text>
+      {/* <Text style={{ ...styles.title, fontSize: 20, textAlign: "left" }}>upload Vehicle Documents</Text>
       <View style={styles.imagePicker}>
         <TouchableOpacity onPress={handleDocumentImage} style={styles.imagePickerButton}>
           <Text style={{ margin: 2 }}>+ Add image</Text>
@@ -313,7 +313,7 @@ const AddRegistrationCar = ({ navigation }) => {
         {imageUri && (
           <Image source={{ uri: documentImageUri }} style={styles.image} />
         )}
-      </View>
+      </View> */}
 
       <View style={styles.buttonContainer}>
         <Button title="Register" onPress={handleSubmit} />

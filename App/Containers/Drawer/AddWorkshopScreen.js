@@ -126,14 +126,14 @@ const AddWorkshopScreen = ({ navigation }) => {
           value={form.workshopName}
           onChangeText={(text) => handleInputChange('workshopName', text)}
         />
-
+{/* 
         <Text style={styles.label}>Owner's Name</Text>
         <TextInput
           style={styles.input}
           placeholder="Enter Owner's Name"
           value={form.ownerName}
           onChangeText={(text) => handleInputChange('ownerName', text)}
-        />
+        /> */}
 
         <Text style={styles.label}>Email</Text>
         <TextInput
@@ -152,22 +152,22 @@ const AddWorkshopScreen = ({ navigation }) => {
           keyboardType="numeric"
           onChangeText={(text) => handleInputChange('phone', text)}
         />
-
+{/* 
         <Text style={styles.label}>Registration Number</Text>
         <TextInput
           style={styles.input}
           placeholder="Enter Registration Number"
           value={form.registrationNumber}
           onChangeText={(text) => handleInputChange('registrationNumber', text)}
-        />
-
+        /> */}
+{/* 
         <Text style={styles.label}>City</Text>
         <TextInput
           style={styles.input}
           placeholder="Enter City"
           value={form.city}
           onChangeText={(text) => handleInputChange('city', text)}
-        />
+        /> */}
 
         <Text style={styles.label}>Address</Text>
         <TextInput
@@ -205,7 +205,7 @@ const AddWorkshopScreen = ({ navigation }) => {
           />
         </View>
 
-        <Text style={styles.label}>Google Map URL</Text>
+        <Text style={styles.label}>Map URL</Text>
         <TextInput
           style={styles.input}
           placeholder="Paste Google Map Link"
@@ -233,7 +233,7 @@ const AddWorkshopScreen = ({ navigation }) => {
             ))}
         </View>
 
-        <Text style={styles.title}>Upload License Images</Text>
+        {/* <Text style={styles.title}>Upload License Images</Text>
         <View style={styles.imagePicker}>
           <TouchableOpacity onPress={() => handleImagePicker('license', setLicenseImages)} style={styles.imagePickerButton}>
             <Text style={{ margin: 2 }}>+ Add License Image</Text>
@@ -242,7 +242,7 @@ const AddWorkshopScreen = ({ navigation }) => {
             licenseImages.map((uri, index) => (
               <Image key={index} source={{ uri }} style={styles.image} />
             ))}
-        </View>
+        </View> */}
       </ScrollView>
 
       <TouchableOpacity activeOpacity={0.8} onPress={handleSubmit}>

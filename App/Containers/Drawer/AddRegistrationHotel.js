@@ -155,30 +155,30 @@ const AddRegistrationHotel = ({ navigation }) => {
         keyboardType="numeric"
         onChangeText={text => handleInputChange('phone', text)}
       />
-
+{/* 
       <Text style={styles.label}>CNIC Number</Text>
       <TextInput
         style={styles.input}
         placeholder="Enter CNIC Number"
         value={form.vehicleName}
         onChangeText={text => handleInputChange('cnicNumber', text)}
-      />
+      /> */}
 
-      <Text style={styles.label}>City</Text>
+      <Text style={styles.label}>Adress</Text>
       <TextInput
         style={styles.input}
         placeholder="Enter city,like Orakzai"
         value={form.vehicleModel}
         onChangeText={text => handleInputChange('city', text)}
       />
-
+{/* 
       <Text style={styles.label}>Price</Text>
       <TextInput
         style={styles.input}
         placeholder="Enter Price Per Night"
         value={form.vehicleNumber}
         onChangeText={text => handleInputChange('price', text)}
-      />
+      /> */}
 
       <Text style={styles.label}>Location</Text>
       <TextInput
@@ -187,13 +187,13 @@ const AddRegistrationHotel = ({ navigation }) => {
         value={form.licenseNumber}
         onChangeText={text => handleInputChange('location', text)}
       />
-       <Text style={styles.label}>Highlights</Text>
+       {/* <Text style={styles.label}>Highlights</Text>
       <TextInput
         style={styles.input}
         placeholder="Enter highlights, like Security Gurad, Parking,etc"
         value={form.licenseNumber}
         onChangeText={text => handleInputChange('highlights', text)}
-      />
+      /> */}
         <Text style={styles.label}>Description</Text>
       <TextInput
         style={styles.input}
@@ -209,7 +209,7 @@ const AddRegistrationHotel = ({ navigation }) => {
         onChangeText={text => handleInputChange('mapUrl', text)}
       />
 
-    <Text style={{ ...styles.title, fontSize: 20, textAlign: "left" }}>Upload Hotel Documents,with CNIC</Text>
+    {/* <Text style={{ ...styles.title, fontSize: 20, textAlign: "left" }}>Upload Hotel Documents,with CNIC</Text>
       <View style={styles.imagePicker}>
         <TouchableOpacity onPress={handleDocumentImage} style={styles.imagePickerButton}>
           <Text style={{ margin: 2 }}>+ Add image</Text>
@@ -218,7 +218,7 @@ const AddRegistrationHotel = ({ navigation }) => {
         {imageUri && (
           <Image source={{ uri: documentImageUri }} style={styles.image} />
         )}
-      </View>
+      </View> */}
       <Text style={{ ...styles.title, fontSize: 20, textAlign: "left" }}>Upload Hotel Images</Text>
       <View style={styles.imagePicker}>
         <TouchableOpacity onPress={handleDocumentImage} style={styles.imagePickerButton}>
